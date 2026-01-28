@@ -39,7 +39,7 @@ def train_val_split(X_train, y_train, val_size=0.2):
     return X_train_res, y_train_res, X_val_res, y_val_res
 
 
-class Normalizer():
+class Normalizer:
     def fit(self, X):
         self.mean = np.mean(X, axis=0)
         self.var = np.var(X, axis=0)
@@ -52,3 +52,23 @@ class Normalizer():
         self.fit(X)
         X_res = self.normalize(X)
         return X_res
+
+
+def preproc_all(X_train, y_train, X_test, y_test, rand_seed):
+    X_train = temps_only(X_train)
+    X_test = temps_only(X_test)
+
+    X_train, y_train = wi0(X_train, y_train)
+    X_test, y_test = wi0(X_test, y_test)
+
+    X_train, y_train = shuffle(X_train, y_train, rand_seed)
+
+    X_train, y_train, X_val, y_val = train_val_split(X_train, y_train)
+
+    norm = Normalizer()
+    X_train = norm.fit_normalize(X_train)
+    X_val = norm.normalize(X_val)
+    X_test = norm.normalize(X_test)
+
+    return X_train, y_train, X_val, y_val, X_test, y_test
+
