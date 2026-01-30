@@ -11,4 +11,5 @@ numpy
 matplotlib
 dill
 torch
+tqdm
 ```
