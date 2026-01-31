@@ -12,4 +12,5 @@ matplotlib
 dill
 torch
 tqdm
+humanize
 ```
