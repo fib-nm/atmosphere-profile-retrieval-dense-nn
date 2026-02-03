@@ -13,4 +13,5 @@ dill
 torch
 tqdm
 humanize
+scipy
 ```
