@@ -220,3 +220,4 @@ __marimo__/
 **/inputs/
 **/outputs/
 **/checkpoints/
+**/preprocessing/data/
