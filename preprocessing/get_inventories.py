@@ -13,49 +13,43 @@ from datetime import datetime
 from contextlib import nullcontext
 
 import concurrent.futures
-
+import threading
 
 
 PREPROCESSING_DIR = Path(__file__).resolve().parent
 
 DATA_DIR = PREPROCESSING_DIR / "data"
 
-FAILED_PATH = DATA_DIR / "failed.txt"
+LOG_PATH = DATA_DIR / "inv_log.txt"
 STATIONS_DIR = DATA_DIR / "stations"
 STATION_LIST_PATH = DATA_DIR / "station_list.json"
 
 BASE_URL = "http://weather.uwyo.edu/wsgi/sounding" # Иногда https версия отпадает и приходится использовать http
 
 
-def load_available_years(station_id: str):
-    file_path = STATIONS_DIR / station_id / "available_years.txt"
+SLEEP_LOCK = threading.Lock()
 
-    available_years_list = None
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/147.0"
+}
 
-    if file_path.exists():
-        with open(file_path) as f:
-            available_years_list = list(map(int, f.read().split(",")))
-    
-    return available_years_list
+THREAD_LOCAL = threading.local()
 
-def load_all_avyears():
-    with open(STATION_LIST_PATH, 'r') as st:
-        station_list_json = json.load(st)
-    
+
+def load_all_av_years():
     station_year = []
-    for station_json in station_list_json['stations']:
-        station_id = station_json['stationid']
-    
-        file_path = STATIONS_DIR / station_id / "available_years.txt"
 
-        with open(file_path) as f:
+    for av_years in STATIONS_DIR.rglob("available_years.txt"):
+        station_id = av_years.parent.name
+    
+        with open(av_years) as f:
             available_years_list = list(map(int, f.read().split(",")))
             for av_year in available_years_list:
-                station_year.append((station_id, av_year))
+                filepath = STATIONS_DIR / station_id / "inventories" / f"{av_year}.txt.gz"
+                if not filepath.exists():
+                    station_year.append((station_id, av_year))
     
     return station_year
-
-
 
 def generate_station_to_src():
     st_to_src = {}
@@ -70,16 +64,16 @@ def generate_station_to_src():
     return st_to_src
 
 
+def get_session():
+    s = getattr(THREAD_LOCAL, "session", None)
+    if s is None:
+        s = requests.Session()
+        THREAD_LOCAL.session = s
+    return s
 
-def get_inventory(station_id: str, year: int, session=None, st_to_src=None):
+
+def get_inventory(station_id: str, year: int, timeout: float, sleep_time: float, st_to_src=None):
     inv_dir = STATIONS_DIR / station_id / "inventories"
-    inv_dir.mkdir(parents=True, exist_ok=True)
-
-    file_path = inv_dir / f"{year}.txt.gz"
-
-    headers = {
-        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Firefox/147.0"
-    }
 
     src = "UNKNOWN" if st_to_src is None else st_to_src[station_id]
 
@@ -90,31 +84,23 @@ def get_inventory(station_id: str, year: int, session=None, st_to_src=None):
         "src": src
     }
 
-    timeout = 30 # seconds
+    s = get_session()
 
     try:
-        if session is not None:
-            r = session.get(BASE_URL, params=payload, headers=headers, timeout=timeout)
-        else:
-            r = requests.get(BASE_URL, params=payload, headers=headers, timeout=timeout)
+        with SLEEP_LOCK:
+            time.sleep(sleep_time)
+        r = s.get(BASE_URL, params=payload, headers=HEADERS, timeout=timeout)
+
     except requests.exceptions.ConnectionError:
-        file_path.touch()
-        with open(FAILED_PATH, 'a') as f:
-            f.write(f"{station_id},{year},connection error\n")
-        return
+        return "connection error", station_id, year, None
+
     except requests.exceptions.ReadTimeout:
-        file_path.touch()
-        with open(FAILED_PATH, 'a') as f:
-            f.write(f"{station_id},{year},timeout\n")
-        return
+        return "timeout", station_id, year, None
     
     try:
         r.raise_for_status()
     except requests.exceptions.HTTPError:
-        file_path.touch()
-        with open(FAILED_PATH, 'a') as f:
-            f.write(f"{station_id},{year},HTTP error\n")
-        return
+        return "http error", station_id, year, None
     
     soup = BeautifulSoup(r.text, 'html.parser')
     maincolumn = soup.find("div", id="maincolumn")
@@ -122,64 +108,44 @@ def get_inventory(station_id: str, year: int, session=None, st_to_src=None):
     datetimes = []
     for m in m_iter:
         datetimes.append(m.group())
-    
-    with gzip.open(file_path, 'w') as f:
-        cur_str = "\n".join(datetimes)
-        f.write(cur_str.encode())
+
+    return "ok", station_id, year, datetimes
 
 
-def get_inventories_all_years(station_id: str, session=None, pbar=None):
-    if session is None:
-        context = requests.Session()
-    else:
-        context = nullcontext(session)
-
-    with context as s:
-        inv_dir = STATIONS_DIR / station_id / "inventories"
-        inv_dir.mkdir(parents=True, exist_ok=True)
-
-        available_years = load_available_years(station_id)
-
-        if available_years is None:
-            raise "Available years file does not exist"
-
-        for year in available_years:
-            if pbar is not None:
-                pbar.set_postfix(id=station_id, year=year)
-
-            file_path = inv_dir / f"{year}.txt.gz"
-
-            if file_path.exists():
-                continue
-        
-            get_inventory(station_id, year, s)
-            time.sleep(0.5)
-
-
-def get_all_inventories():
-    station_year = load_all_avyears()
+def get_all_inventories(threads: int, timeout: float, sleep_time: float):
+    station_year = load_all_av_years()
 
     st_to_src = generate_station_to_src()
 
-    with requests.Session() as s:
-        pbar = tqdm(station_year)
-        for station_id, year in pbar:
-            pbar.set_postfix(id=station_id, year=year)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=threads) as executor:
+        futures = [executor.submit(get_inventory, st, year, timeout, sleep_time, st_to_src) for st, year in station_year]
+
+        pbar = tqdm(concurrent.futures.as_completed(futures), total=len(station_year))
+
+        for fut in pbar:
+            status, station_id, year, datetimes = fut.result()
+            pbar.set_postfix(id=station_id, year=year, status=status)
 
             inv_dir = STATIONS_DIR / station_id / "inventories"
             inv_dir.mkdir(parents=True, exist_ok=True)
-
             file_path = inv_dir / f"{year}.txt.gz"
 
-            if file_path.exists():
-                continue
+            with open(LOG_PATH, 'a') as f:
+                t = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+                f.write(f"time={t} station_id={station_id} inv_year={year} result={status}\n")
 
-            get_inventory(station_id, year, s, st_to_src)
-            time.sleep(0.5)
+            if status == "ok":
+                with gzip.open(file_path, 'wt', encoding="utf-8") as f:
+                    cur_str = "\n".join(datetimes)
+                    f.write(cur_str)
+            else:
+                file_path.touch()
+
+
 
 
 if __name__ == "__main__":
     # station_id = "01001"
     # get_inventories_all_years(station_id)
 
-    get_all_inventories()
+    get_all_inventories(20, 40, 0.5)

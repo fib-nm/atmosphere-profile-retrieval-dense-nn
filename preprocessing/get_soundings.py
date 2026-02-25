@@ -40,7 +40,7 @@ def generate_station_to_src():
 def load_all_inventories():
     station_timestamp = []
 
-    for inv in tqdm(STATIONS_DIR.rglob(r"[0-9][0-9][0-9][0-9].txt.gz")):
+    for inv in tqdm(STATIONS_DIR.rglob("[0-9][0-9][0-9][0-9].txt.gz")):
         station_id = inv.parent.parent.name
 
         with gzip.open(inv, 'rt', encoding="utf-8") as f:
