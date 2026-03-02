@@ -5,12 +5,11 @@ from bs4 import BeautifulSoup
 import re
 import json
 import time
-import gzip
+from compression import zstd
 
 from tqdm import tqdm
 from pathlib import Path
 from datetime import datetime
-from contextlib import nullcontext
 
 import concurrent.futures
 import threading
@@ -24,7 +23,7 @@ LOG_PATH = DATA_DIR / "inv_log.txt"
 STATIONS_DIR = DATA_DIR / "stations"
 STATION_LIST_PATH = DATA_DIR / "station_list.json"
 
-BASE_URL = "http://weather.uwyo.edu/wsgi/sounding" # Иногда https версия отпадает и приходится использовать http
+BASE_URL = "http://weather.uwyo.edu/wsgi/sounding"
 
 
 SLEEP_LOCK = threading.Lock()
@@ -45,7 +44,7 @@ def load_all_av_years():
         with open(av_years) as f:
             available_years_list = list(map(int, f.read().split(",")))
             for av_year in available_years_list:
-                filepath = STATIONS_DIR / station_id / "inventories" / f"{av_year}.txt.gz"
+                filepath = STATIONS_DIR / station_id / "inventories" / f"{av_year}.txt.zst"
                 if not filepath.exists():
                     station_year.append((station_id, av_year))
     
@@ -90,10 +89,8 @@ def get_inventory(station_id: str, year: int, timeout: float, sleep_time: float,
         with SLEEP_LOCK:
             time.sleep(sleep_time)
         r = s.get(BASE_URL, params=payload, headers=HEADERS, timeout=timeout)
-
     except requests.exceptions.ConnectionError:
         return "connection error", station_id, year, None
-
     except requests.exceptions.ReadTimeout:
         return "timeout", station_id, year, None
     
@@ -128,24 +125,19 @@ def get_all_inventories(threads: int, timeout: float, sleep_time: float):
 
             inv_dir = STATIONS_DIR / station_id / "inventories"
             inv_dir.mkdir(parents=True, exist_ok=True)
-            file_path = inv_dir / f"{year}.txt.gz"
+            file_path = inv_dir / f"{year}.txt.zst"
 
             with open(LOG_PATH, 'a') as f:
                 t = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
                 f.write(f"time={t} station_id={station_id} inv_year={year} result={status}\n")
 
             if status == "ok":
-                with gzip.open(file_path, 'wt', encoding="utf-8") as f:
+                with zstd.open(file_path, 'wt', encoding="utf-8") as f:
                     cur_str = "\n".join(datetimes)
                     f.write(cur_str)
-            else:
-                file_path.touch()
 
 
 
 
 if __name__ == "__main__":
-    # station_id = "01001"
-    # get_inventories_all_years(station_id)
-
     get_all_inventories(20, 40, 0.5)

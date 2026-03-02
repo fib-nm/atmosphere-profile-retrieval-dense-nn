@@ -1,22 +1,27 @@
-# import aiohttp
-# import asyncio
-
-# async def main():
-#     async with aiohttp.ClientSession() as session:
-#         async with session.get('http://httpbin.org/get') as resp:
-#             print(resp.status)
-#             print(await resp.text())
-
-# asyncio.run(main())
-
-import aiohttp
 import asyncio
 
+sleep_lock = asyncio.Lock()
+
+async def worker(n):
+    async with sleep_lock:
+        await asyncio.sleep(1)
+    return n
+
 async def main():
-    connector = aiohttp.TCPConnector(resolver=aiohttp.resolver.ThreadedResolver())
-    async with aiohttp.ClientSession(connector=connector) as session:
-        async with session.get("http://httpbin.org/get") as resp:
-            print(resp.status)
-            print(await resp.text())
+    tasks = [asyncio.create_task(worker(n)) for n in range(10000)]
+
+    try:
+        for task in asyncio.as_completed(tasks):
+            n = await task
+            print(n)
+            if n == 2:
+                break
+    finally:
+        for t in tasks:
+            if not t.done():
+                t.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+    print("fin")
+    
 
 asyncio.run(main())

@@ -8,14 +8,7 @@ STATIONS_URL = "https://weather.uwyo.edu/wsgi/sounding_json"
 
 PREPROCESSING_DIR = Path(__file__).resolve().parent
 DATA_DIR = PREPROCESSING_DIR / "data"
-
-
-def backup_station_list():
-    t = datetime.now()
-    backup_name = f"station_list_{t.isoformat()}.json"
-
-    shutil.copyfile(STATION_LIST_PATH, DATA_DIR / backup_name)
-
+STATION_LIST_PATH = PREPROCESSING_DIR / "data" / "station_list.json"
 
 
 def get_station_list():
@@ -42,11 +35,8 @@ def get_station_list():
     with open(file_path, "w", encoding="utf-8") as f:
         f.write(json.dumps(output_data, indent=1))
     
-    link_path = DATA_DIR / "station_list.json"
-    link_path.symlink_to(file_path)
+    shutil.copyfile(file_path, STATION_LIST_PATH)
     
-
-
 
 if __name__ == "__main__":
     get_station_list()

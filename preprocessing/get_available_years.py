@@ -13,7 +13,7 @@ PREPROCESSING_DIR = Path(__file__).resolve().parent
 STATIONS_DIR = PREPROCESSING_DIR / "data" / "stations"
 STATION_LIST_PATH = PREPROCESSING_DIR / "data" / "station_list.json"
 
-BASE_URL = "http://weather.uwyo.edu/wsgi/sounding" # Иногда https версия отпадает и приходится использовать http
+BASE_URL = "http://weather.uwyo.edu/wsgi/sounding"
 
 
 def get_available_years(station_id: str, session=None):
