@@ -218,7 +218,5 @@ __marimo__/
 
 # Data
 **/inputs/
-**/outputs/
 **/checkpoints/
-**/preprocessing/data/
-**/preprocessing/data_*/
+**/data*/
