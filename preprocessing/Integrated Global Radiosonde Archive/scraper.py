@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 import humanize as h
 from datetime import datetime
 from zipfile import ZipFile
+from tqdm import tqdm
 
 PREPROCESSING_DIR = Path(__file__).resolve().parent
 
@@ -37,7 +38,19 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (X11; Linux x86_64; rv:148.0) Gecko/20100101 Firefox/148.0"
 }
 
-MIN_LINES = 100
+
+PRESS_SLICE = slice(9, 15)
+HEIGHT_SLICE = slice(16, 21)
+TEMP_SLICE = slice(22, 27)
+HUMIDITY_SLICE = slice(28, 33)
+
+YEAR_SLICE = slice(13, 17)
+MONTH_SLICE = slice(18, 20)
+DAY_SLICE = slice(21, 23)
+HOUR_SLICE = slice(24, 26)
+
+
+MIN_LINES = 2
 
 
 def parse_station_list(html):
@@ -96,12 +109,9 @@ def download_station_list(overwrite_existing, parse):
 
 
 
-def parse_station_data_stream(stream):
+def parse_station_data_stream(stream, station_id):
     print(f"Started parsing {station_id}-data.txt.zip")
     station_dir = STATIONS_DIR / station_id
-
-    res = []
-
 
     with ZipFile(stream, 'r') as myzip:
         filename = f"{station_id}-data.txt"
@@ -116,7 +126,12 @@ def parse_station_data_stream(stream):
                 line = line_b.decode('utf-8')
                 if line[0] == "#":
                     if len(cur_rows) >= MIN_LINES:
-                        res.append(np.array(cur_rows))
+                        filepath = station_dir / f"{cur_date}.csv"
+                        with open(filepath, 'w', newline='') as f:
+                            writer = csv.writer(f)
+                            writer.writerow(["pressure", "height", "temperature", "humidity"])
+                            for row in cur_rows:
+                                writer.writerow(row)
                     cur_rows.clear()
             
                     year = line[YEAR_SLICE].strip()
@@ -162,6 +177,8 @@ def download_and_parse_station_data(station_id, overwrite_existing):
         else:
             print(f"Station {station_id} directory already exists, aborting.")
             return
+    
+    station_dir.mkdir(parents=True, exist_ok=False)
 
     url = f"{BASE_URL}{station_id}-data.txt.zip"
 
@@ -174,7 +191,7 @@ def download_and_parse_station_data(station_id, overwrite_existing):
         r.raise_for_status()
 
         stream = io.BytesIO(r.content)
-        parsed_data = parse_station_data_stream(stream)
+        parse_station_data_stream(stream, station_id)
 
 
 
