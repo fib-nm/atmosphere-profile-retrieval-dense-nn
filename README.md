@@ -27,27 +27,15 @@ jupyterlab-widgets
 requests
 beautifulsoup4
 tqdm
-aiohttp[speedups]
-urllib3
 humanize
 ```
-
-Preprocessing (требует Python версии не выше 3.12):
-```
-tensorflow[and-cuda]
-```
 ## Preprocessing
-Preprocessing состоит из скачивания данных с сайта `http://www.weather.uwyo.edu/upperair/sounding.shtml` и превращения их в датасет.
-
-Все файлы, связанные с препроцессингом, находятся в диретории `preprocessing`.
-### Scraping
-Получение данных происходит посредством запуска автоматических скраперов:
-1. `get_station_list.py` - скрапит список станций
-2. `get_available_years.py` -  для каждой станции скрапит список годов, для которых есть измерения
-3. `get_inventories.py` -  для каждой станции скрапит даты и времена, для которых есть измерения
-4. `get_soundings.py` - скрапит измерения для каждой станции
-
-Задержка между запросами должна быть не меньше 0.3 секунд, т.к. иначе сайт заблочит вас на 1-1.5 часов.
+Данные взяты из датасета ['Integrated Global Radiosonde Archive'](https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive). Чтобы скачать, распарсить и проанализировать данные оттуда, нужно
+1. Получить список станций список станций: `python scraper.py -lp`
+2. Выбрать станции для скачивания данных из сгенерированного `station_list.csv` (рекоммендуется выбирать самые большие)
+3. Скачать архив данных для выбранных станций: `python scraper.py -s <station_id>`
+4. Распарсить скачанные ZIP архивы: `python parser.py`
+5. Запустить ячейки из `igra_database_stats.ipynb`
 ## Benchmarks
 ### Лоссы
 #### Mean log error
