@@ -12,9 +12,9 @@ from datetime import datetime
 from zipfile import ZipFile
 from tqdm import tqdm
 
-PREPROCESSING_DIR = Path(__file__).resolve().parent
+IGRA_DIR = Path(__file__).resolve().parent
 
-DATA_DIR = PREPROCESSING_DIR / "data"
+DATA_DIR = IGRA_DIR / "data"
 STATIONS_DIR = DATA_DIR / "stations"
 ZIP_DIR = DATA_DIR / "ZIPs"
 
