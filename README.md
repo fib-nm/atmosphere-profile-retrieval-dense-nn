@@ -28,14 +28,27 @@ requests
 beautifulsoup4
 tqdm
 humanize
+aiohttp[speedups]
 ```
 ## Preprocessing
-Данные взяты из датасета ['Integrated Global Radiosonde Archive'](https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive). Чтобы скачать, распарсить и проанализировать данные оттуда, нужно
-1. Получить список станций список станций: `python scraper.py -lp`
-2. Выбрать станции для скачивания данных из сгенерированного `station_list.csv` (рекоммендуется выбирать самые большие)
-3. Скачать архив данных для выбранных станций: `python scraper.py -s <station_id>`
-4. Распарсить скачанные ZIP архивы: `python parser.py`
-5. Запустить ячейки из `igra_database_stats.ipynb`
+Есть 2 датасета, из которых можно брать данные: 'Integrated Global Radiosonde Archive' (IGRA) и 'Wyoming Upper Air' (WUA). IGRA позволяет скачивать данные с гораздо большей скоростью, чем WUA, поэтому для скачивания основных данных следует использовать его. WUA можно использовать для сравнения с данными из IGRA.
+### IGRA
+Чтобы скачать, распарсить и проанализировать данные из IGRA, нужно
+1. Открыть директорию `preprocessing/'Integrated Global Radiosonde Archive'`
+2. Получить список станций список станций: `python scraper.py -lp`
+3. Выбрать станции для скачивания данных из сгенерированного `station_list.csv` (рекоммендуется выбирать самые большие)
+4. Скачать архив данных для выбранных станций: `python scraper.py -s <station_id>`
+5. Распарсить скачанные ZIP архивы: `python parser.py`
+6. Запустить ячейки из `igra_database_stats.ipynb`
+### WUA
+Чтобы скачать и распарсить данные из WUA, нужно
+1. Открыть директорию `preprocessing/'Wyoming Upper Air'`
+2. Получить список станций: `python get_station_list.py`
+3. Получить список доступных годов для станций: `python get_available_years.py`
+4. Получить список дат измерений для станций: `python get_inventories.py`
+5. Получить данные измерений: `python get_soundings.py`
+
+Если на этапах скачивания дат (4) или скачивания данных (5) сервер заблокировал соединение (это можно проверить, попытавшись загрузить страницу http://www.weather.uwyo.edu/upperair/sounding.shtml), нужно увеличить задержку между отправкой запросов в коде скриптов и попробовтаь снова через 1.5-2 часа.
 ## Benchmarks
 ### Лоссы
 #### Mean log error
