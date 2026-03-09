@@ -19,7 +19,7 @@ humanize
 scipy
 ```
 
-Scraping:
+Preprocessing:
 ```
 ipykernel
 ipympl
@@ -29,6 +29,7 @@ beautifulsoup4
 tqdm
 humanize
 aiohttp[speedups]
+tensorflow[and-cuda]
 ```
 ## Preprocessing
 Есть 2 датасета, из которых можно брать данные: 'Integrated Global Radiosonde Archive' (IGRA) и 'Wyoming Upper Air' (WUA). IGRA позволяет скачивать данные с гораздо большей скоростью, чем WUA, поэтому для скачивания основных данных следует использовать его. WUA можно использовать для сравнения с данными из IGRA.
