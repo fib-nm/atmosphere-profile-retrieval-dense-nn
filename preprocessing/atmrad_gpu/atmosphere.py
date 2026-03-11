@@ -9,7 +9,6 @@ from atmrad_gpu.core import attenuation
 from atmrad_gpu.core.static.water import vapor
 import atmrad_gpu.core.integrate as integrate
 import numpy as np
-print(1)
 
 def atmospheric(method):
     @wraps(method)

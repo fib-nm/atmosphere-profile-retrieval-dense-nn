@@ -36,11 +36,12 @@ tensorflow[and-cuda]
 ### IGRA
 Чтобы скачать, распарсить и проанализировать данные из IGRA, нужно
 1. Открыть директорию `preprocessing/'Integrated Global Radiosonde Archive'`
-2. Получить список станций список станций: `python scraper.py -lp`
-3. Выбрать станции для скачивания данных из сгенерированного `station_list.csv` (рекоммендуется выбирать самые большие)
-4. Скачать архив данных для выбранных станций: `python scraper.py -s <station_id>`
-5. Распарсить скачанные ZIP архивы: `python parser.py`
-6. Запустить ячейки из `igra_database_stats.ipynb`
+2. Получить метаданные станций: `python scraper.py -m`
+3. Распарсить метаданные станций: `python parser.py -m`
+4. Выбрать станции для скачивания данных из сгенерированного `station_list.txt` (рекоммендуется выбирать самые большие)
+5. Скачать архив данных для выбранных станций: `python scraper.py -s <station_id>`
+6. Распарсить скачанные ZIP архивы: `python parser.py -s all`
+7. Запустить ячейки из `igra_database_stats.ipynb`
 ### WUA
 Чтобы скачать и распарсить данные из WUA, нужно
 1. Открыть директорию `preprocessing/'Wyoming Upper Air'`
@@ -89,7 +90,7 @@ tensorflow[and-cuda]
 
 1.4.dense_nosoftplus_217 - 0.04247963652372933
 
-3.linear_embeddings_transformer - "0.025555730833170507"
+3.linear_embeddings_transformer - "0.025555730833170507" (teacher forcing)
 
 6.encoder_only - 0.164999542113107
 

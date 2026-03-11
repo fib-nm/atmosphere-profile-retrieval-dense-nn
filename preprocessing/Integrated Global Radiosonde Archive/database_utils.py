@@ -1,11 +1,6 @@
-import humanize as h
 from pathlib import Path
-from tqdm import tqdm
 from datetime import datetime
-from compression import zstd
-from collections import Counter
 import shutil
-import json
 
 PREPROCESSING_DIR = Path(__file__).resolve().parent
 
@@ -27,4 +22,4 @@ def backup_database():
     shutil.copytree(DATA_DIR, PREPROCESSING_DIR / backup_name)
 
 if __name__ == "__main__":
-    print_station_stats("RQM00078526")
+    backup_station_list()
