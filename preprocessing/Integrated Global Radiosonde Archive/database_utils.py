@@ -22,4 +22,5 @@ def backup_database():
     shutil.copytree(DATA_DIR, PREPROCESSING_DIR / backup_name)
 
 if __name__ == "__main__":
-    backup_station_list()
+    # backup_station_list()
+    pass

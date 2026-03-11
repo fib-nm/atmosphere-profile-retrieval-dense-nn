@@ -2,6 +2,7 @@ import argparse
 import re
 import csv
 import shutil
+import json
 
 from pathlib import Path
 from bs4 import BeautifulSoup
@@ -18,7 +19,7 @@ ZIP_DIR = DATA_DIR / "ZIPs"
 METADATA_PATH = DATA_DIR / "station_metadata"
 RAW_LIST_PATH = METADATA_PATH / "raw_station_list.txt"
 ARCHIVE_PATH = METADATA_PATH / "archive_page.html"
-LIST_PATH = METADATA_PATH / "station_list.txt"
+LIST_PATH = METADATA_PATH / "station_list.json"
 
 """
 Header Record Format:
@@ -202,13 +203,22 @@ def parse_station_metadata(overwrite_existing):
     data_sorted = sorted(data_list, key=lambda x: int(x[1]) if x[1]!="-" else 0, reverse=True)
 
     with open(LIST_PATH, 'w') as f:
-        first_row = ["station_id", "sounding_number", "size_bytes", "size", "latitude", "longitude", "last_year", "years"]
-        first_row_s = " ".join(first_row)
-        f.write(first_row_s + "\n")
-
+        json_list = []
         for row in data_sorted:
-            row_s = " ".join(row)
-            f.write(row_s + "\n")
+            row_dict = {
+                "station ID": row[0],
+                "sounding number": h.intcomma(row[1]),
+                "size (bytes)": h.intcomma(row[2]),
+                "size": row[3],
+                "latitude": row[4],
+                "longitude": row[5],
+                "last year": row[6],
+                "years": row[7]
+            }
+
+            json_list.append(row_dict)
+        
+        json.dump(json_list, f, indent=4)
 
 
 # Критерии отбора данных (еще не реализовано):
