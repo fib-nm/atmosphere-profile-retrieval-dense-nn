@@ -21,6 +21,11 @@ def backup_database():
 
     shutil.copytree(DATA_DIR, PREPROCESSING_DIR / backup_name)
 
+def backup_stations():
+    t = datetime.now()
+    backup_name = f"stations_{t.isoformat()}"
+
+    shutil.copytree(STATIONS_DIR, DATA_DIR / backup_name)
+
 if __name__ == "__main__":
-    # backup_station_list()
-    pass
+    backup_stations()

@@ -81,6 +81,7 @@ PRESS_SLICE = slice(9, 15)
 HEIGHT_SLICE = slice(16, 21)
 TEMP_SLICE = slice(22, 27)
 HUMIDITY_SLICE = slice(28, 33)
+DEWPOINT_DEPRESSION_SLICE = slice(34, 39)
 
 # Date slices
 YEAR_SLICE = slice(13, 17)
@@ -151,7 +152,6 @@ def parse_station_list():
                 id_data[st_id] = (s_number, lat, lon, lyear, str(years))
     
     return id_data
-
 
 
 def parse_station_metadata(overwrite_existing):
@@ -225,13 +225,6 @@ def parse_station_metadata(overwrite_existing):
         json.dump(json_list, f, indent=4)
 
 
-# Критерии отбора данных (еще не реализовано):
-# 1. Среди давления, высоты, температуры и влажности нет NaN'ов
-# 2. Давление, температура (в кельвинах) и влажность положительные, влажность меньше 100% (вывести если будет нарушено)
-# 3. Высота в пределах сампла строго растет (вывести если будет нарушено)
-# 4. Минимум 2 не NaN значения
-# 5. Высоты начинаются ниже 100 м, заканчиваются выше 15 км
-# 6. Медианный шаг по высоте меньше 200 м
 
 
 def parse_station_zip(station_id, overwrite_existing):
@@ -255,7 +248,6 @@ def parse_station_zip(station_id, overwrite_existing):
 
     with ZipFile(zip_path, 'r') as myzip:
         filename = f"{station_id}-data.txt"
-
         with myzip.open(filename, 'r') as myfile:
             cur_date = None
             cur_rows = []
@@ -267,7 +259,7 @@ def parse_station_zip(station_id, overwrite_existing):
                         filepath = station_dir / f"{cur_date}.csv"
                         with open(filepath, 'w', newline='') as f:
                             writer = csv.writer(f)
-                            writer.writerow(["pressure", "height", "temperature", "humidity"])
+                            writer.writerow(["pressure", "height", "temperature", "dewpoint_depression"])
                             for row in cur_rows:
                                 writer.writerow(row)
 
@@ -283,9 +275,9 @@ def parse_station_zip(station_id, overwrite_existing):
                     pressure = line[PRESS_SLICE].strip()
                     height = line[HEIGHT_SLICE].strip()
                     temperature = line[TEMP_SLICE].strip()
-                    humidity = line[HUMIDITY_SLICE].strip()
+                    dewpoint_depression = line[DEWPOINT_DEPRESSION_SLICE].strip()
 
-                    row = [pressure, height, temperature, humidity]
+                    row = [pressure, height, temperature, dewpoint_depression]
 
                     no_nans = True
                     for i in row:
@@ -299,7 +291,7 @@ def parse_station_zip(station_id, overwrite_existing):
                 filepath = station_dir / f"{cur_date}.csv"
                 with open(filepath, 'w', newline='') as f:
                     writer = csv.writer(f)
-                    writer.writerow(["pressure", "height", "temperature", "humidity"])
+                    writer.writerow(["pressure", "height", "temperature", "dewpoint_depression"])
                     for row in cur_rows:
                         writer.writerow(row)
     print(f"Finished parsing {station_id}-data.txt.zip")
