@@ -136,15 +136,19 @@ def parse_station_list():
         for line in f:
             st_id = line[LIST_ID_SLICE].strip()
             lat = line[LIST_LATITUDE_SLICE].strip()
-            long = line[LIST_LONGITUDE_SLICE].strip()
+            lon = line[LIST_LONGITUDE_SLICE].strip()
             fyear = line[LIST_FIRST_YEAR_SLICE].strip()
             lyear = line[LIST_LAST_YEAR_SLICE].strip()
             s_number = line[LIST_SOUNDINGS_SLICE].strip()
 
             years = int(lyear) - int(fyear) + 1
+            if lat == "-98.8888":
+                lat = "-"
+            if lon == "-998.8888":
+                lon = "-"
 
             if len(st_id) > 0:
-                id_data[st_id] = (s_number, lat, long, lyear, str(years))
+                id_data[st_id] = (s_number, lat, lon, lyear, str(years))
     
     return id_data
 
