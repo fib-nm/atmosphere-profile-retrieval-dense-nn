@@ -42,6 +42,8 @@ tensorflow[and-cuda]
 5. Скачать архив данных для выбранных станций: `python scraper.py -s <station_id>`
 6. Распарсить скачанные ZIP архивы: `python parser.py -s all`
 7. Запустить ячейки из `igra_database_stats.ipynb`
+#### criteria.json
+Возможные значения "abs_humidity_source": "dewpoint depression" и "relative humidity". Количество измерений для этих опций практически одинаковое.
 ### WUA
 Чтобы скачать и распарсить данные из WUA, нужно
 1. Открыть директорию `preprocessing/'Wyoming Upper Air'`
