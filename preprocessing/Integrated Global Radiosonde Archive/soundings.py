@@ -89,8 +89,6 @@ MONTH_SLICE = slice(18, 20)
 DAY_SLICE = slice(21, 23)
 HOUR_SLICE = slice(24, 26)
 
-ABS_ZERO = -273.15
-
 MIN_WAIT_TIME = 10 # seconds
 
 

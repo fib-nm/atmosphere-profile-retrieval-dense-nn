@@ -6,7 +6,6 @@ from tqdm import tqdm
 
 IGRA_DIR = Path(__file__).resolve().parent
 DATA_DIR = IGRA_DIR / "data"
-STATIONS_RAW_DIR = DATA_DIR / "stations_raw"
 STATIONS_INTERP_DIR = DATA_DIR / "stations_interp"
 MM_PROFILE_DIR = DATA_DIR / "mm_profiles"
 

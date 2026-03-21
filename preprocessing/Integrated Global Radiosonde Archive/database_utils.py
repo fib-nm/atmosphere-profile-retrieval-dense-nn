@@ -57,4 +57,5 @@ def remove_heights():
         np.save(fpath, arr)
 
 if __name__ == "__main__":
-    backup_stations()
+    # backup_stations()
+    pass
