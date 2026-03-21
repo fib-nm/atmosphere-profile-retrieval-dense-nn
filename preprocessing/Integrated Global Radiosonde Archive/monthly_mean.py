@@ -6,7 +6,8 @@ from tqdm import tqdm
 
 IGRA_DIR = Path(__file__).resolve().parent
 DATA_DIR = IGRA_DIR / "data"
-STATIONS_DIR = DATA_DIR / "stations"
+STATIONS_RAW_DIR = DATA_DIR / "stations_raw"
+STATIONS_INTERP_DIR = DATA_DIR / "stations_interp"
 MM_PROFILE_DIR = DATA_DIR / "mm_profiles"
 
 STATION_DICT_PATH = DATA_DIR / "station_dict.json"
@@ -14,24 +15,21 @@ CZ_DICT_PATH = DATA_DIR / "cz_dict.json"
 MM_DICT_PATH = DATA_DIR / "mm_dict.json"
 
 
-STATION_DICT = None
-MIN_SOUNDINGS = 24 * 15 # по 15 измерений на один средний профиль
-
-
-def load_station_dict():
-    global STATION_DICT
-    if STATION_DICT is None:
-        with open(STATION_DICT_PATH, 'r') as f:
-            STATION_DICT = json.load(f)
+MAX_MM_SOUNDINGS = 50 # нужно не больше 30 измерений для среднего профиля
+MIN_MM_SOUNDINGS = 30 # нужно не меньше 10 измерений для среднего профиля
 
 
 def generate_cz_dict():
-    load_station_dict()
+    with open(STATION_DICT_PATH, 'r') as f:
+        station_dict = json.load(f)
         
     cz_station = {}
-    for fpath in STATIONS_DIR.iterdir():
+    for fpath in STATIONS_INTERP_DIR.iterdir():
+        if fpath.name == "h_grid.npy":
+            continue
+
         station_id = fpath.stem
-        station_metadata = STATION_DICT[station_id]
+        station_metadata = station_dict[station_id]
 
         cz = station_metadata["kg_zone"]
         soundings = len(list(fpath.iterdir()))
@@ -48,22 +46,56 @@ def generate_cz_dict():
         list_sorted = sorted(stlist, key=lambda x: x["soundings"], reverse=True)
         cz_dict_sorted[cz] = list_sorted
         
-    
+
     with open(CZ_DICT_PATH, 'w') as f:
         json.dump(cz_dict_sorted, f, indent=4)
 
 
+
 def generate_mm_dict(): # mm = monthly mean
+    with open(STATION_DICT_PATH, 'r') as f:
+        station_dict = json.load(f)
+    
+    if not CZ_DICT_PATH.exists():
+        generate_cz_dict()
     with open(CZ_DICT_PATH, 'r') as f:
         cz_dict = json.load(f)
     
-    mm_dict = {}
-    for cz, stlist in cz_dict.items():
-        soundings = stlist[0]["soundings"]
-        if soundings < MIN_SOUNDINGS:
+
+    cz_list = list(cz_dict.keys())
+
+    # {cz1: {"01": {"day": [<station1>/<filename1>, <station2>/<filename2>, ...], "night": [...]}, "02": {...}, ...}, cz2: {...}, ...}
+    mm_dict = {
+        cz: {
+            f"{month:02d}": {
+                "day": [],
+                "night": []
+            }
+            for month in range(1, 13)
+        }
+        for cz in cz_list
+    }
+
+    for fpath in tqdm(list(STATIONS_INTERP_DIR.rglob("*.npy"))):
+        if fpath.name == "h_grid.npy":
             continue
 
-        mm_dict[cz] = {"station ID": stlist[0]["station ID"], "soundings": stlist[0]["soundings"]}
+        stdir = fpath.parent
+        stid = stdir.name
+
+        kg_zone = station_dict[stid]["kg_zone"]
+
+        lon = station_dict[stid]["longitude"]
+        if lon == '-':
+            continue
+
+        year, month, day, hour = fpath.stem.split('-')
+        local_hour = int(hour) + float(lon)/15
+        daytime = "day" if 6 <= local_hour < 18 else "night"
+
+        if len(mm_dict[kg_zone][month][daytime]) < MAX_MM_SOUNDINGS:
+            mm_dict[kg_zone][month][daytime].append(f"{stid}/{fpath.name}")
+
 
     with open(MM_DICT_PATH, 'w') as f:
         json.dump(mm_dict, f, indent=4)
@@ -71,63 +103,34 @@ def generate_mm_dict(): # mm = monthly mean
 
 
 def calculate_mm_profiles():
-    if MM_PROFILE_DIR.exists():
-        shutil.rmtree(MM_PROFILE_DIR)
-
-    load_station_dict()
-
     with open(MM_DICT_PATH, 'r') as f:
         mm_dict = json.load(f)
-
-    for kg_zone, vals in tqdm(mm_dict.items()):
-        dirpath = MM_PROFILE_DIR / kg_zone
-        dirpath.mkdir(parents=True, exist_ok=True)
-
-        profiles = [{"day": [], "night": []} for _ in range(12)]
-
-        stid = vals["station ID"]
-        lon = float(STATION_DICT[stid]["longitude"])
-
-        stdir = STATIONS_DIR / stid
-
-        for fpath in stdir.iterdir():
-            year, month, day, hour = fpath.stem.split('-')
-
-            month_ind = int(month) - 1
-            local_hour = int(hour) + lon/15
-
-            daytime = "day" if 6 <= local_hour < 18 else "night"
-            profiles[month_ind][daytime].append(np.load(fpath))
-        
-        # Нужно замаскировать абсолютные нули
-        for month_ind in range(12):
-            month = f"0{month_ind+1}" if month_ind < 9 else str(month_ind+1)
-
-            day_array = np.asarray(profiles[month_ind]["day"])
-            if len(day_array) > 0:
-                day_mean = np.mean(day_array, axis=0)
-                day_path = MM_PROFILE_DIR / kg_zone / f"{month}-day.npy"
-                np.save(day_path, day_mean)
-
-            night_array = np.asarray(profiles[month_ind]["night"])
-            if len(night_array) > 0:
-                night_mean = np.mean(night_array, axis=0)
-                night_path = MM_PROFILE_DIR / kg_zone / f"{month}-night.npy"
-                np.save(night_path, night_mean)
-
-        
-        
     
+    for cz, month_dict in tqdm(list(mm_dict.items())):
+        for month, daytime_dict in month_dict.items():
+            for daytime, path_list in daytime_dict.items():
+                if len(path_list) < MIN_MM_SOUNDINGS:
+                    continue
 
-    # Сохранить среднемесячные профили в файлы вида "data/monthly_mean_profiles/<climate_zone>_<day/night>.npy"
-    # Строить в юпитере вместе с графиками среднемесячные профили
-    
+                data_list = [np.load(STATIONS_INTERP_DIR / path) for path in path_list]
+                data_array = np.asarray(data_list)
 
-def sounding_mm_correlation():
-    pass
-    # Вычисляет корреляцию между профилями температуры и влажности и всеми среднемесячными профилями
-    # Эту функцию нужно написать в юпитере и визуализировать с помощью numpy
-    
+
+                numerator = np.nansum(data_array, axis=0)
+                denomenator = np.sum(~np.isnan(data_array), axis=0)
+
+                mean_profile = np.full_like(numerator, np.nan)
+                valid = denomenator > 0
+                mean_profile[valid] = numerator[valid] / denomenator[valid]
+
+
+                prof_dir = MM_PROFILE_DIR / cz / month
+                prof_dir.mkdir(parents=True, exist_ok=True)
+
+                prof_path = prof_dir / f"{daytime}.npy"
+                np.save(prof_path, mean_profile)
+
+
 
 def main():
     calculate_mm_profiles()

@@ -49,7 +49,7 @@ def interp_relative_humidity(raw_array, interp_conf, crits, h_grid):
     rh_nonan = relative_humidity[nonan_mask]
 
     if rh_nonan.size < min_points:
-        continue
+        return
 
     h_nonan = heights[nonan_mask]
     p_nonan = pressures[nonan_mask]
@@ -58,18 +58,23 @@ def interp_relative_humidity(raw_array, interp_conf, crits, h_grid):
     hsteps = np.diff(h_nonan)
     max_hstep = np.max(hsteps)
     if max_hstep > max_hstep:
-        continue
+        return
 
 
     e_s = 6.112 * np.exp(17.67 * t_nonan / (t_nonan + 243.5))
     e = rh_nonan * e_s
-    ah_nonan = 216.7 * e / (t_nonan + ABS_ZERO)
+    ah_nonan = 216.7 * e / (t_nonan - ABS_ZERO)
 
     first_real = np.searchsorted(h_grid, h_nonan[0], side="left")
 
-    p_grid = np.zeros(interp_points)
-    t_grid = np.full(interp_points, ABS_ZERO)
-    ah_grid = np.zeros(interp_points)
+    p_grid = np.full(interp_points, np.nan)
+    t_grid = np.full(interp_points, np.nan)
+    ah_grid = np.full(interp_points, np.nan)
+
+
+    p_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], p_nonan[first_real:])
+    t_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], t_nonan[first_real:])
+    ah_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], ah_nonan[first_real:])
 
 
     final_array = np.hstack((p_grid.reshape(-1, 1), t_grid.reshape(-1, 1), ah_grid.reshape(-1, 1)), dtype=np.float32)
@@ -94,7 +99,7 @@ def interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid):
     dd_nonan = dewpoint_depression[nonan_mask]
 
     if dd_nonan.size < min_points:
-        continue
+        return
 
     h_nonan = heights[nonan_mask]
     p_nonan = pressures[nonan_mask]
@@ -103,18 +108,23 @@ def interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid):
     hsteps = np.diff(h_nonan)
     max_hstep = np.max(hsteps)
     if max_hstep > max_hstep:
-        continue
+        return
 
 
     T_d = t_nonan - dd_nonan
     e = 6.112 * np.exp(17.67 * T_d / (T_d + 243.5))
-    ah_nonan = 216.7 * e / (t_nonan + ABS_ZERO)
+    ah_nonan = 216.7 * e / (t_nonan - ABS_ZERO)
 
     first_real = np.searchsorted(h_grid, h_nonan[0], side="left")
 
-    p_grid = np.zeros(interp_points)
-    t_grid = np.full(interp_points, ABS_ZERO)
-    ah_grid = np.zeros(interp_points)
+    p_grid = np.full(interp_points, np.nan)
+    t_grid = np.full(interp_points, np.nan)
+    ah_grid = np.full(interp_points, np.nan)
+
+
+    p_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], p_nonan[first_real:])
+    t_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], t_nonan[first_real:])
+    ah_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], ah_nonan[first_real:])
 
 
     final_array = np.hstack((p_grid.reshape(-1, 1), t_grid.reshape(-1, 1), ah_grid.reshape(-1, 1)), dtype=np.float32)
@@ -139,10 +149,10 @@ def interpolate_data():
     np.save(H_GRID_PATH, h_grid)
 
 
-    for stdir in tqdm(STATIONS_RAW_DIR.iterdir()):
+    for stdir in tqdm(list(STATIONS_RAW_DIR.iterdir())):
         stid = stdir.name
 
-        st_interp_dir = STATIONS_INTERP_DIR / dirname
+        st_interp_dir = STATIONS_INTERP_DIR / stid
 
         if st_interp_dir.exists():
             shutil.rmtree(st_interp_dir)
@@ -150,7 +160,7 @@ def interpolate_data():
         st_interp_dir.mkdir(parents=True, exist_ok=False)
 
 
-        for fpath in stdir.iterdir:
+        for fpath in stdir.iterdir():
             fname = fpath.name
 
             raw_array = np.load(fpath)
@@ -158,11 +168,17 @@ def interpolate_data():
             if abs_humidity_source == "relative_humidity":
                 final_array = interp_relative_humidity(raw_array, interp_conf, crits, h_grid)
 
+                if final_array is None:
+                    continue
+
                 interp_path = st_interp_dir / fname
                 np.save(interp_path, final_array)
 
             elif abs_humidity_source == "dewpoint_depression":
                 final_array = interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid)
+
+                if final_array is None:
+                    continue
 
                 interp_path = st_interp_dir / fname
                 np.save(interp_path, final_array)
