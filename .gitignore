@@ -220,3 +220,4 @@ __marimo__/
 **/inputs/
 **/checkpoints/
 **/data*/
+**/final_dataset/*
