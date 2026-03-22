@@ -79,7 +79,7 @@ def interp_relative_humidity(raw_array, interp_conf, crits, h_grid):
 
     final_array = np.hstack((p_grid.reshape(-1, 1), t_grid.reshape(-1, 1), ah_grid.reshape(-1, 1)), dtype=np.float32)
 
-    return final_array
+    return final_array, h_nonan[0].astype(np.float32)
 
 
 def interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid):
@@ -129,7 +129,7 @@ def interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid):
 
     final_array = np.hstack((p_grid.reshape(-1, 1), t_grid.reshape(-1, 1), ah_grid.reshape(-1, 1)), dtype=np.float32)
 
-    return final_array
+    return final_array, h_nonan[0].astype(np.float32)
 
 
 
@@ -161,27 +161,35 @@ def interpolate_data():
 
 
         for fpath in stdir.iterdir():
-            fname = fpath.name
-
             raw_array = np.load(fpath)
 
             if abs_humidity_source == "relative_humidity":
-                final_array = interp_relative_humidity(raw_array, interp_conf, crits, h_grid)
+                resp = interp_relative_humidity(raw_array, interp_conf, crits, h_grid)
 
-                if final_array is None:
+                if resp is None:
                     continue
 
-                interp_path = st_interp_dir / fname
+                final_array, min_height = resp
+
+                interp_path = st_interp_dir / f"{fpath.stem}-profile.npy"
                 np.save(interp_path, final_array)
+
+                min_height_path = st_interp_dir / f"{fpath.stem}-min_height.npy"
+                np.save(min_height_path, min_height)
 
             elif abs_humidity_source == "dewpoint_depression":
-                final_array = interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid)
+                resp = interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid)
 
-                if final_array is None:
+                if resp is None:
                     continue
 
-                interp_path = st_interp_dir / fname
+                final_array, min_height = resp
+
+                interp_path = st_interp_dir / f"{fpath.stem}-profile.npy"
                 np.save(interp_path, final_array)
+
+                min_height_path = st_interp_dir / f"{fpath.stem}-min_height.npy"
+                np.save(min_height_path, min_height)
 
             else:
                 raise Exception("\"abs_humidity_source\" key of interp_conf.json can only take values \"dewpoint_depression\" and \"relative_humidity\"")

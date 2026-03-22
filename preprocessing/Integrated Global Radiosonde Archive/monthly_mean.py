@@ -1,5 +1,8 @@
 import json
 import shutil
+import random
+import argparse
+
 from pathlib import Path
 import numpy as np
 from tqdm import tqdm
@@ -75,9 +78,10 @@ def generate_mm_dict(): # mm = monthly mean
         for cz in cz_list
     }
 
-    for fpath in tqdm(list(STATIONS_INTERP_DIR.rglob("*.npy"))):
-        if fpath.name == "h_grid.npy":
-            continue
+    path_list = list(STATIONS_INTERP_DIR.rglob("*-profile.npy"))
+    random.shuffle(path_list)
+
+    for fpath in tqdm(path_list):
 
         stdir = fpath.parent
         stid = stdir.name
@@ -88,12 +92,19 @@ def generate_mm_dict(): # mm = monthly mean
         if lon == '-':
             continue
 
-        year, month, day, hour = fpath.stem.split('-')
+        year, month, day, hour = fpath.stem.split('-')[:-1]
         local_hour = int(hour) + float(lon)/15
         daytime = "day" if 6 <= local_hour < 18 else "night"
 
         if len(mm_dict[kg_zone][month][daytime]) < MAX_MM_SOUNDINGS:
             mm_dict[kg_zone][month][daytime].append(f"{stid}/{fpath.name}")
+
+
+    for cz, month_dict in mm_dict.items():
+        for month, daytime_dict in month_dict.items():
+            for daytime, path_list in daytime_dict.items():
+                if len(path_list) < MIN_MM_SOUNDINGS:
+                    mm_dict[cz][month][daytime].clear()
 
 
     with open(MM_DICT_PATH, 'w') as f:
@@ -108,8 +119,14 @@ def calculate_mm_profiles():
     for cz, month_dict in tqdm(list(mm_dict.items())):
         for month, daytime_dict in month_dict.items():
             for daytime, path_list in daytime_dict.items():
-                if len(path_list) < MIN_MM_SOUNDINGS:
+                if len(path_list) == 0:
                     continue
+
+                if len(path_list) < MIN_MM_SOUNDINGS:
+                    raise Exception(f"Too little paths in mm_dict[{cz}][{month}][{daytime}]")
+                
+                if MAX_MM_SOUNDINGS < len(path_list):
+                    raise Exception(f"Too many paths in mm_dict[{cz}][{month}][{daytime}]")
 
                 data_list = [np.load(STATIONS_INTERP_DIR / path) for path in path_list]
                 data_array = np.asarray(data_list)
@@ -132,7 +149,17 @@ def calculate_mm_profiles():
 
 
 def main():
-    calculate_mm_profiles()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("action", choices=["generate_cz_dict", "generate_mm_dict", "calculate_mm_profiles"], help="what to do")
+
+    args = parser.parse_args()
+
+    if args.action == "generate_cz_dict":
+        generate_cz_dict()
+    elif args.action == "generate_mm_dict":
+        generate_mm_dict()
+    elif args.action == "calculate_mm_profiles":
+        calculate_mm_profiles()
 
 if __name__ == "__main__":
     main()
