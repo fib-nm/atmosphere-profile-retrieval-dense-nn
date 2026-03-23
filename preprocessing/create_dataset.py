@@ -111,6 +111,12 @@ def process_path(ppath):
     t_valid = t_grid[valid]
     ah_valid = ah_grid[valid]
 
+    if h_valid[0] == 0:
+        h_valid = h_valid[1:]
+        p_valid = p_valid[1:]
+        t_valid = t_valid[1:]
+        ah_valid = ah_valid[1:]
+
     atmosphere = Atmosphere(t_valid, p_valid, AbsoluteHumidity=ah_valid, altitudes=h_valid)
     atmosphere.angle = 0.
     
@@ -151,9 +157,8 @@ def create_dataset_parallel():
             continue
 
         date_s = "-".join(ppath.name.split('-')[:-1])
-        X_path = FINAL_DATASET_DIR / f"{ppath.parent.name}-{date_s}-X.npy"
-        Y_path = FINAL_DATASET_DIR / f"{ppath.parent.name}-{date_s}-Y.npy"
-        if X_path.exists():
+        entry_dir = FINAL_DATASET_DIR / f"{ppath.parent.name}-{date_s}"
+        if entry_dir.exists():
             continue
 
         needed_profile_list.append(ppath)
