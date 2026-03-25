@@ -15,8 +15,6 @@ H_GRID_PATH = STATIONS_INTERP_DIR / "h_grid.npy"
 CRITERIA_PATH = IGRA_DIR / "criteria.json"
 INTERP_CONF_PATH = IGRA_DIR / "interp_conf.json"
 
-ABS_ZERO = -273.15
-
 
 def load_criteria():
     with open(CRITERIA_PATH) as f:
@@ -33,58 +31,12 @@ def load_interp_conf():
 
 
 def interp_relative_humidity(raw_array, interp_conf, crits, h_grid):
-    min_points = crits["min_points"]
-    max_hstep = crits["max_hstep"]
-
-    interp_points = interp_conf["grid_points"]
-
-
-    heights = raw_array[:, 0]
-    pressures = raw_array[:, 1]
-    temps = raw_array[:, 2]
-    relative_humidity = raw_array[:, 3]
-
-    nonan_mask = ~np.isnan(relative_humidity)
-
-    rh_nonan = relative_humidity[nonan_mask]
-
-    if rh_nonan.size < min_points:
-        return
-
-    h_nonan = heights[nonan_mask]
-    p_nonan = pressures[nonan_mask]
-    t_nonan = temps[nonan_mask]
-
-    hsteps = np.diff(h_nonan)
-    max_hstep = np.max(hsteps)
-    if max_hstep > max_hstep:
-        return
-
-
-    e_s = 6.112 * np.exp(17.67 * t_nonan / (t_nonan + 243.5))
-    e = rh_nonan * e_s
-    ah_nonan = 216.7 * e / (t_nonan - ABS_ZERO)
-
-    first_real = np.searchsorted(h_grid, h_nonan[0], side="left")
-
-    p_grid = np.full(interp_points, np.nan)
-    t_grid = np.full(interp_points, np.nan)
-    ah_grid = np.full(interp_points, np.nan)
-
-
-    p_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], p_nonan[first_real:])
-    t_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], t_nonan[first_real:])
-    ah_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], ah_nonan[first_real:])
-
-
-    final_array = np.hstack((p_grid.reshape(-1, 1), t_grid.reshape(-1, 1), ah_grid.reshape(-1, 1)), dtype=np.float32)
-
-    return final_array, h_nonan[0].astype(np.float32)
+    raise NotImplementedError
 
 
 def interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid):
     min_points = crits["min_points"]
-    max_hstep = crits["max_hstep"]
+    allowed_max_hstep = crits["max_hstep"]
 
     interp_points = interp_conf["grid_points"]
 
@@ -105,15 +57,14 @@ def interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid):
     p_nonan = pressures[nonan_mask]
     t_nonan = temps[nonan_mask]
 
-    hsteps = np.diff(h_nonan)
-    max_hstep = np.max(hsteps)
-    if max_hstep > max_hstep:
+    observed_max_hstep = np.max(np.diff(h_nonan))
+    if observed_max_hstep > allowed_max_hstep:
         return
 
 
     T_d = t_nonan - dd_nonan
     e = 6.112 * np.exp(17.67 * T_d / (T_d + 243.5))
-    ah_nonan = 216.7 * e / (t_nonan - ABS_ZERO)
+    ah_nonan = 216.7 * e / (t_nonan + 273.15)
 
     first_real = np.searchsorted(h_grid, h_nonan[0], side="left")
 
@@ -122,9 +73,9 @@ def interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid):
     ah_grid = np.full(interp_points, np.nan)
 
 
-    p_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], p_nonan[first_real:])
-    t_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], t_nonan[first_real:])
-    ah_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan[first_real:], ah_nonan[first_real:])
+    p_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan, p_nonan)
+    t_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan, t_nonan)
+    ah_grid[first_real:] = np.interp(h_grid[first_real:], h_nonan, ah_nonan)
 
 
     final_array = np.hstack((p_grid.reshape(-1, 1), t_grid.reshape(-1, 1), ah_grid.reshape(-1, 1)), dtype=np.float32)
