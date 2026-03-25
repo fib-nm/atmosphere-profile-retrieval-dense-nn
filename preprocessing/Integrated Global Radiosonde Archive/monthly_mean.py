@@ -26,7 +26,7 @@ def generate_cz_dict():
         station_dict = json.load(f)
         
     cz_station = {}
-    for fpath in STATIONS_INTERP_DIR.iterdir():
+    for fpath in tqdm(list(STATIONS_INTERP_DIR.iterdir())):
         if fpath.name == "h_grid.npy":
             continue
 
@@ -149,17 +149,9 @@ def calculate_mm_profiles():
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["generate_cz_dict", "generate_mm_dict", "calculate_mm_profiles"], help="what to do")
-
-    args = parser.parse_args()
-
-    if args.action == "generate_cz_dict":
-        generate_cz_dict()
-    elif args.action == "generate_mm_dict":
-        generate_mm_dict()
-    elif args.action == "calculate_mm_profiles":
-        calculate_mm_profiles()
+    generate_cz_dict()
+    generate_mm_dict()
+    calculate_mm_profiles()
 
 if __name__ == "__main__":
     main()
