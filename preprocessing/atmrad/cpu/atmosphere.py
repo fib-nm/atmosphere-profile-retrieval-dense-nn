@@ -39,16 +39,16 @@ class Atmosphere:
             Не может включать высоту h=0
         :param dh: постоянный шаг по высоте, км. Может быть не указан, если указаны altitudes
         """
-        self._T = math.as_tensor(Temperature)
+        self._T = math.as_tensor((Temperature[1:] + Temperature[:-1]) / 2)
         del Temperature
 
-        self._P = math.as_tensor(Pressure)
+        self._P = math.as_tensor((Pressure[1:] + Pressure[:-1]) / 2)
         del Pressure
 
         if AbsoluteHumidity is None:
             AbsoluteHumidity = vapor.absolute_humidity(self._T, self._P, RelativeHumidity)
             del RelativeHumidity
-        self._rho = math.as_tensor(AbsoluteHumidity)
+        self._rho = math.as_tensor((AbsoluteHumidity[1:] + AbsoluteHumidity[:-1]) / 2)
         del AbsoluteHumidity
 
         assert self._T.shape == self._P.shape == self._rho.shape, 'dimensions must match'
@@ -61,10 +61,9 @@ class Atmosphere:
             self._dh = np.asarray(dh, dtype=cpu_float)
             self._alt = np.cumsum([dh for _ in range(self._T.shape[-1])], dtype=cpu_float)   # self._alt - array
         else:
-            assert self._T.shape[-1] == len(altitudes), 'lengths do not match'
-            assert not np.isclose(altitudes[0], 0.), 'zero altitude not allowed'
-            self._dh = np.diff(np.insert(altitudes, 0, 0.)).astype(cpu_float)  # self._dh - array
-            self._alt = np.asarray(altitudes, dtype=cpu_float)  # self._alt - array
+            assert self._T.shape[-1] == len(altitudes) - 1, 'lengths do not match'
+            self._dh = np.diff(altitudes).astype(cpu_float)  # self._dh - array
+            self._alt = np.asarray(altitudes[:-1], dtype=cpu_float)  # self._alt - array
         del altitudes
         del dh
 

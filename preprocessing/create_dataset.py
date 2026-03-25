@@ -4,6 +4,7 @@ import concurrent.futures as cf
 from pathlib import Path
 import numpy as np
 from tqdm import tqdm
+import matplotlib.pyplot as plt
 
 from atmrad.cpu.atmosphere import Atmosphere
 
@@ -31,6 +32,18 @@ def create_dataset():
         for _, daytime_dict in month_dict.items():
             for _, path_list in daytime_dict.items():
                 mm_paths.update(path_list)
+    
+    needed_profile_list = []
+    for ppath in tqdm(list(STATIONS_INTERP_DIR.rglob("*-profile.npy"))):
+        if f"{ppath.parent.name}/{ppath.name}" in mm_paths:
+            continue
+
+        date_s = "-".join(ppath.name.split('-')[:-1])
+        entry_dir = FINAL_DATASET_DIR / f"{ppath.parent.name}-{date_s}"
+        if entry_dir.exists():
+            continue
+
+        needed_profile_list.append(ppath)
 
     h_grid = np.load(H_GRID_PATH) / 1000 # км
 
@@ -42,17 +55,7 @@ def create_dataset():
 
 
     # Игнорировать пути, используемые для средних профилей
-    for fpath in tqdm(list(STATIONS_INTERP_DIR.rglob("*-profile.npy"))):
-        if f"{fpath.parent.name}/{fpath.name}" in mm_paths:
-            continue
-
-        date_s = "-".join(fpath.name.split('-')[:-1])
-        X_path = FINAL_DATASET_DIR / f"{fpath.parent.name}-{date_s}-X.npy"
-        Y_path = FINAL_DATASET_DIR / f"{fpath.parent.name}-{date_s}-Y.npy"
-        if X_path.exists():
-            continue
-
-
+    for fpath in tqdm(needed_profile_list):
         sample = np.load(fpath)
 
         p_grid = sample[:, 0] / 100 #гПа
@@ -67,7 +70,6 @@ def create_dataset():
         ah_valid = ah_grid[valid]
 
         atmosphere = Atmosphere(t_valid, p_valid, AbsoluteHumidity=ah_valid, altitudes=h_valid)
-        atmosphere.angle = 0.
         
         BTs = []
         for freq in frequencies:
@@ -111,14 +113,7 @@ def process_path(ppath):
     t_valid = t_grid[valid]
     ah_valid = ah_grid[valid]
 
-    if h_valid[0] == 0:
-        h_valid = h_valid[1:]
-        p_valid = p_valid[1:]
-        t_valid = t_valid[1:]
-        ah_valid = ah_valid[1:]
-
     atmosphere = Atmosphere(t_valid, p_valid, AbsoluteHumidity=ah_valid, altitudes=h_valid)
-    atmosphere.angle = 0.
     
     BTs = []
     for freq in frequencies:
