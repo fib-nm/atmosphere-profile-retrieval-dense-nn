@@ -221,3 +221,4 @@ __marimo__/
 **/checkpoints/
 **/data*/
 **/final_dataset*/
+**/runs/*
