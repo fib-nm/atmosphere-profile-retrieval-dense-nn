@@ -72,8 +72,6 @@ tensorflow[and-cuda]
 
 1.4.dense_nosoftplus_217 - 0.04247963652372933
 
-3.linear_embeddings_transformer - "0.025555730833170507" (teacher forcing)
-
 6.encoder_only - 0.164999542113107
 
 6.6.encoder_only_v2n_217_nosoftplus - 0.08890410758053455
