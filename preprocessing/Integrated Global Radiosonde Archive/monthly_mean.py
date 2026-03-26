@@ -78,7 +78,7 @@ def generate_mm_dict(): # mm = monthly mean
         for cz in cz_list
     }
 
-    path_list = list(STATIONS_INTERP_DIR.rglob("*-profile.npy"))
+    path_list = list(STATIONS_INTERP_DIR.rglob("*.npy"))
     random.shuffle(path_list)
 
     for fpath in tqdm(path_list):

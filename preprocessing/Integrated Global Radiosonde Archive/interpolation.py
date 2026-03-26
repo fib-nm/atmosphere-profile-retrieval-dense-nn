@@ -11,7 +11,7 @@ DATA_DIR = IGRA_DIR / "data"
 STATIONS_RAW_DIR = DATA_DIR / "stations_raw"
 STATIONS_INTERP_DIR = DATA_DIR / "stations_interp"
 
-H_GRID_PATH = STATIONS_INTERP_DIR / "h_grid.npy"
+H_GRID_PATH = DATA_DIR / "h_grid.npy"
 CRITERIA_PATH = IGRA_DIR / "criteria.json"
 INTERP_CONF_PATH = IGRA_DIR / "interp_conf.json"
 
@@ -80,7 +80,7 @@ def interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid):
 
     final_array = np.hstack((p_grid.reshape(-1, 1), t_grid.reshape(-1, 1), ah_grid.reshape(-1, 1)), dtype=np.float32)
 
-    return final_array, h_nonan[0].astype(np.float32)
+    return final_array
 
 
 
@@ -120,13 +120,10 @@ def interpolate_data():
                 if resp is None:
                     continue
 
-                final_array, min_height = resp
+                final_array = resp
 
-                interp_path = st_interp_dir / f"{fpath.stem}-profile.npy"
+                interp_path = st_interp_dir / fpath.name
                 np.save(interp_path, final_array)
-
-                min_height_path = st_interp_dir / f"{fpath.stem}-min_height.npy"
-                np.save(min_height_path, min_height)
 
             elif abs_humidity_source == "dewpoint_depression":
                 resp = interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid)
@@ -134,13 +131,10 @@ def interpolate_data():
                 if resp is None:
                     continue
 
-                final_array, min_height = resp
+                final_array = resp
 
-                interp_path = st_interp_dir / f"{fpath.stem}-profile.npy"
+                interp_path = st_interp_dir / fpath.name
                 np.save(interp_path, final_array)
-
-                min_height_path = st_interp_dir / f"{fpath.stem}-min_height.npy"
-                np.save(min_height_path, min_height)
 
             else:
                 raise Exception("\"abs_humidity_source\" key of interp_conf.json can only take values \"dewpoint_depression\" and \"relative_humidity\"")

@@ -17,6 +17,7 @@ ZIP_DIR = DATA_DIR / "ZIPs"
 
 CRITERIA_PATH = IGRA_DIR / "criteria.json"
 CONTROL_FILE_PATH = IGRA_DIR / "soundings_control_file.txt"
+STATION_DICT_PATH = DATA_DIR / "station_dict.json"
 
 
 DATA_URL = "https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-por/"
@@ -141,6 +142,9 @@ def parse_sounding(sounding, crits, station_id, cur_date):
     if heights[-1] < crits["upper_bound"]:
         return
     
+    if heights[0] - station_dict[station_id]["elevation"] > crits["first_sounding_max_height_above_ground"]:
+        continue
+    
 
     # Обрезка heights сверху
     right = np.searchsorted(heights, crits["upper_bound"], side="left") + 1
@@ -175,7 +179,7 @@ def parse_sounding(sounding, crits, station_id, cur_date):
     np.save(filepath, final_array) # Запись массива занимает примерно 1/5 времени парсинга массива
 
 
-def parsing_loop(data_stream, station_id, progress_bar):
+def parsing_loop(data_stream, station_id, progress_bar, station_dict):
     cur_date = None
     cur_rows = []
 
@@ -187,7 +191,7 @@ def parsing_loop(data_stream, station_id, progress_bar):
         line = line_b.decode('utf-8')
 
         if line[0] == "#":
-            parse_sounding(cur_rows, crits, station_id, cur_date)
+            parse_sounding(cur_rows, crits, station_id, cur_date, station_dict)
 
             cur_rows.clear()
 
@@ -219,7 +223,7 @@ def parsing_loop(data_stream, station_id, progress_bar):
             
             cur_rows.append(row)
 
-    parse_sounding(cur_rows, crits, station_id, cur_date)
+    parse_sounding(cur_rows, crits, station_id, cur_date, station_dict)
 
 
 def parse_station_zip(station_id):
@@ -233,6 +237,9 @@ def parse_station_zip(station_id):
     zip_path = ZIP_DIR / f"{station_id}-data.txt.zip"
     if not zip_path.exists():
         raise Exception(f"Error: {station_id}-data.txt.zip does not exist!")
+    
+    with open(STATION_DICT_PATH, 'r') as f:
+        station_dict = json.load(f)
 
 
     with ZipFile(zip_path, 'r') as myzip:
@@ -241,7 +248,7 @@ def parse_station_zip(station_id):
         total_size = myzip.getinfo(filename).file_size
 
         with myzip.open(filename, 'r') as myfile, tqdm(desc="Parsing", total=total_size, unit='B', unit_scale=True, unit_divisor=1024) as progress_bar:
-            parsing_loop(myfile, station_id, progress_bar)
+            parsing_loop(myfile, station_id, progress_bar, station_dict)
 
 
 # ================================= deleting =================================

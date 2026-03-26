@@ -30,12 +30,6 @@ def backup_stations():
 
     shutil.copytree(STATIONS_DIR, DATA_DIR / backup_name)
 
-def to_float32():
-    for fpath in tqdm(list(STATIONS_DIR.rglob("*.npy"))):
-        arr = np.load(fpath)
-        np.save(fpath, arr.astype(np.float32))
-
-
 
 
 

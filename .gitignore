@@ -219,6 +219,6 @@ __marimo__/
 # Data
 **/inputs/
 **/checkpoints/
-**/data*/
-**/bt_dataset*/
 **/runs/*
+*.npy
+*.zip

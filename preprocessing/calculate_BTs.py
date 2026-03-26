@@ -18,7 +18,7 @@ MM_PROFILE_DIR = DATA_DIR / "mm_profiles"
 H_GRID_PATH = STATIONS_INTERP_DIR / "h_grid.npy"
 MM_DICT_PATH = DATA_DIR / "mm_dict.json"
 
-BT_DATASET_DIR = PREPROCESSING_DIR / "bt_dataset"
+BT_DATASET_DIR = PREPROCESSING_DIR / "BT_dataset"
 
 
 def calculate_BTs():
@@ -26,9 +26,8 @@ def calculate_BTs():
 
 def profile_to_bt_path(ppath):
     stid = ppath.parent.name
-    date_s = "-".join(ppath.name.split('-')[:-1])
 
-    BT_path = BT_DATASET_DIR / stid / f"{date_s}-BTs.npy"
+    BT_path = BT_DATASET_DIR / stid / ppath.name
 
     return BT_path
 

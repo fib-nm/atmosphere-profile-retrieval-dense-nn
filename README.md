@@ -33,6 +33,14 @@ tensorflow[and-cuda]
 ```
 ## Preprocessing
 Данные берутся из датасета 'Integrated Global Radiosonde Archive' (IGRA).
+
+Порядок запуска файлов из `preprocessing`:
+1. `Integrated Global Radiosonde Archive` / `station_dict.py`
+2. `Integrated Global Radiosonde Archive` / `soundings.py`
+3. `Integrated Global Radiosonde Archive` / `interpolation.py`
+4. `Integrated Global Radiosonde Archive` / `monthly_mean.py`
+5. `calculate_BTs.py`
+6. `collect_data.py`
 ## Benchmarks
 ### Лоссы
 #### Mean log error
