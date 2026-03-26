@@ -37,7 +37,7 @@ def get_ah(BT_path):
 
 def shuffle(seed, *arrays):
     rng = np.random.default_rng(seed)
-    indices = rng.permutation(lens[0])
+    indices = rng.permutation(len(arrays[0]))
 
     res = [arr[indices] for arr in arrays]
     return res
@@ -95,6 +95,8 @@ def load_minimal_data():
     BT_array = np.vstack(BT_list).astype(np.float32)
     ah_array = np.vstack(ah_list).astype(np.float32)
 
+    arrays = [BT_array, ah_array]
+
     # Validity check
     dims = [arr.ndim for arr in arrays]
     for dim in dims:
@@ -110,7 +112,7 @@ def load_minimal_data():
     return BT_array, ah_array
 
 def save_minimal(X_train, Y_train, X_val, Y_val, X_test, Y_test):
-    MINIMAL_DIR.mkdir(True, True)
+    MINIMAL_DIR.mkdir(parents=True, exist_ok=True)
 
     np.save(MINIMAL_DIR / "X_train.npy", X_train)
     np.save(MINIMAL_DIR / "Y_train.npy", Y_train)
