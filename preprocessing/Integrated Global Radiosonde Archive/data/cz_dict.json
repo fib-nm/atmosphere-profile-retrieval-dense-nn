@@ -2,59 +2,59 @@
     "Ocean": [
         {
             "station ID": "USM00091165",
-            "soundings": 10336
+            "soundings": 5151
         },
         {
             "station ID": "USM00070308",
-            "soundings": 6360
+            "soundings": 3174
         },
         {
             "station ID": "PSM00091408",
-            "soundings": 4340
+            "soundings": 2151
         },
         {
             "station ID": "USM00072201",
-            "soundings": 3212
+            "soundings": 1606
         },
         {
             "station ID": "GQM00091212",
-            "soundings": 2700
+            "soundings": 1348
         },
         {
             "station ID": "FMM00091348",
-            "soundings": 2170
+            "soundings": 1082
         },
         {
             "station ID": "FMM00091413",
-            "soundings": 2124
+            "soundings": 1062
         },
         {
             "station ID": "RMM00091376",
-            "soundings": 2036
+            "soundings": 1017
         },
         {
             "station ID": "FMM00091334",
-            "soundings": 2026
+            "soundings": 1012
         },
         {
             "station ID": "AQM00091765",
-            "soundings": 1762
+            "soundings": 877
         },
         {
             "station ID": "BBM00078954",
-            "soundings": 24
+            "soundings": 12
         },
         {
             "station ID": "SVM00001028",
-            "soundings": 18
+            "soundings": 8
         },
         {
             "station ID": "JNM00001001",
-            "soundings": 6
+            "soundings": 3
         },
         {
             "station ID": "CJM00078384",
-            "soundings": 2
+            "soundings": 1
         },
         {
             "station ID": "JAM00047945",
@@ -88,127 +88,127 @@
     "Cfa": [
         {
             "station ID": "USM00072402",
-            "soundings": 19522
+            "soundings": 9641
         },
         {
             "station ID": "USM00072318",
-            "soundings": 10650
+            "soundings": 5294
         },
         {
             "station ID": "USM00072403",
-            "soundings": 9680
+            "soundings": 4823
         },
         {
             "station ID": "USM00072456",
-            "soundings": 8606
+            "soundings": 4270
         },
         {
             "station ID": "USM00072357",
-            "soundings": 7712
+            "soundings": 3828
         },
         {
             "station ID": "USM00072440",
-            "soundings": 3812
+            "soundings": 1903
         },
         {
             "station ID": "USM00072248",
-            "soundings": 3804
+            "soundings": 1897
         },
         {
             "station ID": "USM00072206",
-            "soundings": 3648
+            "soundings": 1821
         },
         {
             "station ID": "USM00072208",
-            "soundings": 3582
+            "soundings": 1785
         },
         {
             "station ID": "USM00072305",
-            "soundings": 3560
-        },
-        {
-            "station ID": "USM00072230",
-            "soundings": 3522
+            "soundings": 1779
         },
         {
             "station ID": "USM00072426",
-            "soundings": 3510
+            "soundings": 1750
+        },
+        {
+            "station ID": "USM00072230",
+            "soundings": 1743
         },
         {
             "station ID": "USM00074560",
-            "soundings": 3484
+            "soundings": 1732
         },
         {
             "station ID": "USM00072240",
-            "soundings": 3456
+            "soundings": 1720
         },
         {
             "station ID": "USM00072251",
-            "soundings": 3446
+            "soundings": 1716
         },
         {
             "station ID": "USM00072327",
-            "soundings": 3406
+            "soundings": 1684
         },
         {
             "station ID": "USM00072210",
-            "soundings": 3362
+            "soundings": 1680
         },
         {
             "station ID": "USM00072250",
-            "soundings": 3332
+            "soundings": 1665
         },
         {
             "station ID": "USM00072501",
-            "soundings": 3264
+            "soundings": 1628
         },
         {
             "station ID": "USM00072340",
-            "soundings": 3106
+            "soundings": 1544
         },
         {
             "station ID": "USM00072215",
-            "soundings": 3020
+            "soundings": 1508
         },
         {
             "station ID": "USM00072235",
-            "soundings": 2568
+            "soundings": 1281
         },
         {
             "station ID": "USM00072451",
-            "soundings": 2514
+            "soundings": 1257
         },
         {
             "station ID": "USM00072249",
-            "soundings": 2474
+            "soundings": 1236
         },
         {
             "station ID": "USM00072233",
-            "soundings": 2416
+            "soundings": 1208
         },
         {
             "station ID": "USM00072520",
-            "soundings": 2266
+            "soundings": 1131
         },
         {
             "station ID": "USM00072317",
-            "soundings": 2066
-        },
-        {
-            "station ID": "CHM00057494",
-            "soundings": 584
+            "soundings": 1007
         },
         {
             "station ID": "USM00072214",
-            "soundings": 562
+            "soundings": 279
+        },
+        {
+            "station ID": "CHM00057494",
+            "soundings": 200
         },
         {
             "station ID": "KSM00047138",
-            "soundings": 8
+            "soundings": 3
         },
         {
             "station ID": "USM00074494",
-            "soundings": 2
+            "soundings": 1
         },
         {
             "station ID": "USM00074794",
@@ -258,15 +258,15 @@
     "Af": [
         {
             "station ID": "USM00091285",
-            "soundings": 4340
+            "soundings": 2168
         },
         {
             "station ID": "RQM00078526",
-            "soundings": 2750
+            "soundings": 1374
         },
         {
             "station ID": "SNM00048698",
-            "soundings": 30
+            "soundings": 15
         },
         {
             "station ID": "MYM00048601",
@@ -280,71 +280,59 @@
     "Cfb": [
         {
             "station ID": "USM00070398",
-            "soundings": 7226
+            "soundings": 3585
         },
         {
             "station ID": "USM00072797",
-            "soundings": 4796
-        },
-        {
-            "station ID": "UKM00003808",
-            "soundings": 116
-        },
-        {
-            "station ID": "UKM00003005",
-            "soundings": 96
+            "soundings": 2394
         },
         {
             "station ID": "SZM00006610",
-            "soundings": 92
+            "soundings": 46
+        },
+        {
+            "station ID": "UKM00003808",
+            "soundings": 45
+        },
+        {
+            "station ID": "UKM00003005",
+            "soundings": 39
         },
         {
             "station ID": "AUM00011035",
-            "soundings": 44
+            "soundings": 22
         },
         {
             "station ID": "EIM00003953",
-            "soundings": 38
-        },
-        {
-            "station ID": "UKM00003882",
-            "soundings": 28
+            "soundings": 19
         },
         {
             "station ID": "NOM00001415",
-            "soundings": 26
+            "soundings": 13
         },
         {
-            "station ID": "GMM00010035",
-            "soundings": 4
+            "station ID": "UKM00003882",
+            "soundings": 5
         },
         {
             "station ID": "GMM00010618",
-            "soundings": 2
-        },
-        {
-            "station ID": "GMM00010739",
-            "soundings": 2
-        },
-        {
-            "station ID": "GMM00010184",
-            "soundings": 2
+            "soundings": 1
         },
         {
             "station ID": "CAM00071109",
-            "soundings": 2
+            "soundings": 1
         },
         {
             "station ID": "HUM00012843",
-            "soundings": 2
+            "soundings": 1
         },
         {
             "station ID": "NLM00006260",
-            "soundings": 2
+            "soundings": 1
         },
         {
             "station ID": "NZM00093844",
-            "soundings": 2
+            "soundings": 1
         },
         {
             "station ID": "GMM00010393",
@@ -352,6 +340,14 @@
         },
         {
             "station ID": "EZM00011520",
+            "soundings": 0
+        },
+        {
+            "station ID": "GMM00010739",
+            "soundings": 0
+        },
+        {
+            "station ID": "GMM00010184",
             "soundings": 0
         },
         {
@@ -368,6 +364,10 @@
         },
         {
             "station ID": "GMM00010238",
+            "soundings": 0
+        },
+        {
+            "station ID": "GMM00010035",
             "soundings": 0
         },
         {
@@ -398,67 +398,67 @@
     "Dfb": [
         {
             "station ID": "USM00070261",
-            "soundings": 7134
+            "soundings": 3567
         },
         {
             "station ID": "USM00072747",
-            "soundings": 5766
+            "soundings": 2879
         },
         {
             "station ID": "USM00072632",
-            "soundings": 4060
+            "soundings": 2029
         },
         {
             "station ID": "USM00072764",
-            "soundings": 3474
+            "soundings": 1737
         },
         {
             "station ID": "USM00072712",
-            "soundings": 3436
+            "soundings": 1706
         },
         {
             "station ID": "USM00072645",
-            "soundings": 3416
+            "soundings": 1702
         },
         {
             "station ID": "USM00072634",
-            "soundings": 3220
+            "soundings": 1607
         },
         {
             "station ID": "USM00074389",
-            "soundings": 3188
+            "soundings": 1586
         },
         {
             "station ID": "USM00072528",
-            "soundings": 2340
+            "soundings": 1169
         },
         {
             "station ID": "FIM00002963",
-            "soundings": 16
-        },
-        {
-            "station ID": "CAM00071867",
-            "soundings": 10
-        },
-        {
-            "station ID": "CAM00071603",
             "soundings": 8
         },
         {
-            "station ID": "CAM00071722",
-            "soundings": 6
-        },
-        {
-            "station ID": "CAM00071815",
+            "station ID": "CAM00071867",
             "soundings": 4
         },
         {
             "station ID": "CAM00071811",
-            "soundings": 4
+            "soundings": 2
+        },
+        {
+            "station ID": "CAM00071603",
+            "soundings": 2
         },
         {
             "station ID": "CAM00071119",
-            "soundings": 2
+            "soundings": 1
+        },
+        {
+            "station ID": "CAM00071722",
+            "soundings": 1
+        },
+        {
+            "station ID": "CAM00071815",
+            "soundings": 0
         },
         {
             "station ID": "LOM00011952",
@@ -480,63 +480,63 @@
     "Dfc": [
         {
             "station ID": "USM00070361",
-            "soundings": 7218
+            "soundings": 3608
         },
         {
             "station ID": "USM00070219",
-            "soundings": 7092
+            "soundings": 3546
         },
         {
             "station ID": "USM00070326",
-            "soundings": 6486
+            "soundings": 3242
         },
         {
             "station ID": "USM00070231",
-            "soundings": 6380
+            "soundings": 3187
         },
         {
             "station ID": "USM00070200",
-            "soundings": 5968
+            "soundings": 2983
         },
         {
             "station ID": "FIM00002836",
-            "soundings": 10
+            "soundings": 5
         },
         {
             "station ID": "CAM00071913",
-            "soundings": 10
-        },
-        {
-            "station ID": "CAM00071906",
-            "soundings": 10
-        },
-        {
-            "station ID": "CAM00071957",
-            "soundings": 6
-        },
-        {
-            "station ID": "CAM00071926",
-            "soundings": 6
+            "soundings": 3
         },
         {
             "station ID": "CAM00071945",
-            "soundings": 4
-        },
-        {
-            "station ID": "CAM00071043",
             "soundings": 2
         },
         {
             "station ID": "CAM00071816",
-            "soundings": 2
+            "soundings": 1
         },
         {
             "station ID": "CAM00071907",
-            "soundings": 2
+            "soundings": 1
         },
         {
             "station ID": "CAM00071934",
-            "soundings": 2
+            "soundings": 1
+        },
+        {
+            "station ID": "CAM00071043",
+            "soundings": 0
+        },
+        {
+            "station ID": "CAM00071957",
+            "soundings": 0
+        },
+        {
+            "station ID": "CAM00071906",
+            "soundings": 0
+        },
+        {
+            "station ID": "CAM00071926",
+            "soundings": 0
         },
         {
             "station ID": "GLM00004270",
@@ -554,65 +554,61 @@
     "BSk": [
         {
             "station ID": "USM00072681",
-            "soundings": 5060
+            "soundings": 2524
         },
         {
             "station ID": "USM00072469",
-            "soundings": 4724
+            "soundings": 2311
         },
         {
             "station ID": "USM00072768",
-            "soundings": 3434
+            "soundings": 1709
         },
         {
             "station ID": "USM00072582",
-            "soundings": 3302
+            "soundings": 1644
         },
         {
             "station ID": "USM00072572",
-            "soundings": 3260
+            "soundings": 1629
         },
         {
             "station ID": "USM00072776",
-            "soundings": 3234
+            "soundings": 1617
         },
         {
             "station ID": "USM00072363",
-            "soundings": 3122
-        },
-        {
-            "station ID": "USM00072476",
-            "soundings": 3100
+            "soundings": 1561
         },
         {
             "station ID": "USM00072672",
-            "soundings": 3082
+            "soundings": 1541
+        },
+        {
+            "station ID": "USM00072476",
+            "soundings": 1534
         },
         {
             "station ID": "USM00072293",
-            "soundings": 3008
+            "soundings": 1504
         },
         {
             "station ID": "USM00072365",
-            "soundings": 2664
+            "soundings": 1330
         },
         {
             "station ID": "SPM00008221",
-            "soundings": 2
+            "soundings": 1
         }
     ],
     "Csa": [
         {
             "station ID": "USM00072489",
-            "soundings": 3068
+            "soundings": 1515
         },
         {
             "station ID": "USM00072597",
-            "soundings": 2094
-        },
-        {
-            "station ID": "ITM00016245",
-            "soundings": 2
+            "soundings": 1047
         },
         {
             "station ID": "ITM00016320",
@@ -627,6 +623,10 @@
             "soundings": 0
         },
         {
+            "station ID": "ITM00016245",
+            "soundings": 0
+        },
+        {
             "station ID": "GIM00008495",
             "soundings": 0
         },
@@ -638,47 +638,47 @@
     "Dsc": [
         {
             "station ID": "USM00070273",
-            "soundings": 8742
+            "soundings": 4350
         },
         {
             "station ID": "USM00070133",
-            "soundings": 5694
+            "soundings": 2846
         },
         {
             "station ID": "CAM00071964",
-            "soundings": 10
+            "soundings": 0
         }
     ],
     "BSh": [
         {
             "station ID": "USM00072261",
-            "soundings": 6092
+            "soundings": 3045
         },
         {
             "station ID": "USM00072265",
-            "soundings": 2994
+            "soundings": 1497
         },
         {
             "station ID": "USM00072274",
-            "soundings": 2006
+            "soundings": 1002
         }
     ],
     "Csb": [
         {
             "station ID": "USM00072694",
-            "soundings": 5412
+            "soundings": 2705
         },
         {
             "station ID": "USM00072493",
-            "soundings": 5354
+            "soundings": 2667
         },
         {
             "station ID": "USM00072786",
-            "soundings": 3664
+            "soundings": 1824
         },
         {
             "station ID": "USM00072376",
-            "soundings": 3544
+            "soundings": 1769
         },
         {
             "station ID": "ASM00094672",
@@ -692,37 +692,37 @@
     "Dfa": [
         {
             "station ID": "USM00074455",
-            "soundings": 9400
+            "soundings": 4687
         },
         {
             "station ID": "USM00072649",
-            "soundings": 3416
+            "soundings": 1702
         },
         {
             "station ID": "USM00072558",
-            "soundings": 3222
+            "soundings": 1606
         },
         {
             "station ID": "USM00072662",
-            "soundings": 3212
+            "soundings": 1604
         },
         {
             "station ID": "USM00072659",
-            "soundings": 3104
+            "soundings": 1552
         },
         {
             "station ID": "USM00072518",
-            "soundings": 2770
+            "soundings": 1352
         },
         {
             "station ID": "USM00072562",
-            "soundings": 2428
+            "soundings": 1211
         }
     ],
     "BWk": [
         {
             "station ID": "USM00072364",
-            "soundings": 2968
+            "soundings": 1478
         },
         {
             "station ID": "USM00072387",
@@ -732,51 +732,51 @@
     "Cfc": [
         {
             "station ID": "USM00070350",
-            "soundings": 10874
+            "soundings": 5261
         },
         {
             "station ID": "USM00070316",
-            "soundings": 5042
+            "soundings": 2518
         }
     ],
     "Am": [
         {
             "station ID": "USM00072202",
-            "soundings": 9702
+            "soundings": 4843
         },
         {
             "station ID": "TDM00078970",
-            "soundings": 396
+            "soundings": 167
         }
     ],
     "ET": [
         {
             "station ID": "USM00070026",
-            "soundings": 3190
-        },
-        {
-            "station ID": "CAM00071924",
-            "soundings": 24
-        },
-        {
-            "station ID": "CAM00071925",
-            "soundings": 16
+            "soundings": 1595
         },
         {
             "station ID": "CAM00071917",
-            "soundings": 14
+            "soundings": 7
         },
         {
-            "station ID": "CAM00071081",
-            "soundings": 12
+            "station ID": "CAM00071925",
+            "soundings": 6
+        },
+        {
+            "station ID": "CAM00071924",
+            "soundings": 6
         },
         {
             "station ID": "CAM00071082",
-            "soundings": 8
+            "soundings": 4
+        },
+        {
+            "station ID": "CAM00071081",
+            "soundings": 4
         },
         {
             "station ID": "CAM00071909",
-            "soundings": 8
+            "soundings": 2
         },
         {
             "station ID": "GLM00004220",
@@ -790,11 +790,11 @@
     "Cwa": [
         {
             "station ID": "CHM00057083",
-            "soundings": 640
+            "soundings": 232
         },
         {
             "station ID": "HKM00045004",
-            "soundings": 8
+            "soundings": 3
         },
         {
             "station ID": "KSM00047122",
@@ -804,13 +804,13 @@
     "Aw": [
         {
             "station ID": "ASM00094120",
-            "soundings": 4
+            "soundings": 2
         }
     ],
     "BWh": [
         {
             "station ID": "USM00072388",
-            "soundings": 3322
+            "soundings": 1660
         },
         {
             "station ID": "SAM00041024",
@@ -833,12 +833,6 @@
         {
             "station ID": "MXM00076679",
             "soundings": 0
-        }
-    ],
-    "-": [
-        {
-            "station ID": "ICM00004018",
-            "soundings": 2
         }
     ]
 }

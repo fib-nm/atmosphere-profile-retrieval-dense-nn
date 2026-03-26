@@ -33,7 +33,7 @@ def generate_cz_dict():
         station_id = fpath.stem
         station_metadata = station_dict[station_id]
 
-        cz = station_metadata["kg_zone"]
+        cz = station_metadata["climate zone"]
         soundings = len(list(fpath.iterdir()))
 
         entry_dict = {"station ID": station_id, "soundings": soundings}
@@ -86,18 +86,18 @@ def generate_mm_dict(): # mm = monthly mean
         stdir = fpath.parent
         stid = stdir.name
 
-        kg_zone = station_dict[stid]["kg_zone"]
+        cz = station_dict[stid]["climate zone"]
 
         lon = station_dict[stid]["longitude"]
         if lon == '-':
             continue
 
-        year, month, day, hour = fpath.stem.split('-')[:-1]
+        year, month, day, hour = fpath.stem.split('-')
         local_hour = int(hour) + float(lon)/15
         daytime = "day" if 6 <= local_hour < 18 else "night"
 
-        if len(mm_dict[kg_zone][month][daytime]) < MAX_MM_SOUNDINGS:
-            mm_dict[kg_zone][month][daytime].append(f"{stid}/{fpath.name}")
+        if len(mm_dict[cz][month][daytime]) < MAX_MM_SOUNDINGS:
+            mm_dict[cz][month][daytime].append(f"{stid}/{fpath.name}")
 
 
     for cz, month_dict in mm_dict.items():

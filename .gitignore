@@ -222,6 +222,6 @@ __marimo__/
 **/runs/*
 *.npy
 *.zip
-**/cz_dict.json
-**/mm_dict.json
-**/station_dict.json
+cz_dict.json
+mm_dict.json
+station_dict.json

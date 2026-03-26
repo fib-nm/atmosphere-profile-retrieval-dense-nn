@@ -15,7 +15,7 @@ DATA_DIR = IGRA_DIR / "data"
 STATIONS_INTERP_DIR = DATA_DIR / "stations_interp"
 MM_PROFILE_DIR = DATA_DIR / "mm_profiles"
 
-H_GRID_PATH = STATIONS_INTERP_DIR / "h_grid.npy"
+H_GRID_PATH = DATA_DIR / "h_grid.npy"
 MM_DICT_PATH = DATA_DIR / "mm_dict.json"
 
 BT_DATASET_DIR = PREPROCESSING_DIR / "BT_dataset"
@@ -80,7 +80,7 @@ def create_dataset_parallel():
                 mm_paths.update(path_list)
 
     needed_profile_list = []
-    for ppath in tqdm(list(STATIONS_INTERP_DIR.rglob("*-profile.npy"))):
+    for ppath in tqdm(list(STATIONS_INTERP_DIR.rglob("*.npy"))):
         if f"{ppath.parent.name}/{ppath.name}" in mm_paths:
             continue
 
