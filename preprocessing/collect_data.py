@@ -12,10 +12,10 @@ THESIS_DIR = PREPROCESSING_DIR.parent
 
 IGRA_DIR = PREPROCESSING_DIR / "Integrated Global Radiosonde Archive"
 DATA_DIR = IGRA_DIR / "data"
-STATIONS_INTERP_DIR = DATA_DIR / "stations_interp"
-BT_DATASET_DIR = PREPROCESSING_DIR / "BT_dataset"
+STATIONS_INTERP_DIR = DATA_DIR / "stations_interp_200"
+BT_DATASET_DIR = PREPROCESSING_DIR / "BT_dataset_200"
 INPUTS_DIR = THESIS_DIR / "inputs"
-MINIMAL_DIR = INPUTS_DIR / "minimal"
+MINIMAL_DIR = INPUTS_DIR / "minimal_200"
 FULL_DIR = INPUTS_DIR / "full"
 
 STATION_DICT_PATH = DATA_DIR / "station_dict.json"
