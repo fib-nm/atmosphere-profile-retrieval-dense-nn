@@ -89,11 +89,11 @@ def generate_mm_dict(): # mm = monthly mean
         cz = station_dict[stid]["climate zone"]
 
         lon = station_dict[stid]["longitude"]
-        if lon == '-':
+        if lon is None:
             continue
 
         year, month, day, hour = fpath.stem.split('-')
-        local_hour = int(hour) + float(lon)/15
+        local_hour = int(hour) + lon/15
         daytime = "day" if 6 <= local_hour < 18 else "night"
 
         if len(mm_dict[cz][month][daytime]) < MAX_MM_SOUNDINGS:

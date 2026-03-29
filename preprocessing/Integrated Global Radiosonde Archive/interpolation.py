@@ -115,30 +115,17 @@ def interpolate_data():
             raw_array = np.load(fpath)
 
             if abs_humidity_source == "relative_humidity":
-                resp = interp_relative_humidity(raw_array, interp_conf, crits, h_grid)
-
-                if resp is None:
-                    continue
-
-                final_array = resp
-
-                interp_path = st_interp_dir / fpath.name
-                np.save(interp_path, final_array)
-
+                final_array = interp_relative_humidity(raw_array, interp_conf, crits, h_grid)
             elif abs_humidity_source == "dewpoint_depression":
-                resp = interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid)
-
-                if resp is None:
-                    continue
-
-                final_array = resp
-
-                interp_path = st_interp_dir / fpath.name
-                np.save(interp_path, final_array)
-
+                final_array = interp_dewpoint_depression(raw_array, interp_conf, crits, h_grid)
             else:
-                raise Exception("\"abs_humidity_source\" key of interp_conf.json can only take values \"dewpoint_depression\" and \"relative_humidity\"")
+                raise Exception("Unknown abs_humidity_source in interp_conf.json")
 
+            if final_array is None:
+                continue
+
+            interp_path = st_interp_dir / fpath.name
+            np.save(interp_path, final_array)
 
 
 def main():

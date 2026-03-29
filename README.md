@@ -5,31 +5,23 @@
 
 Чтобы запустить их, нужно создать папку 'inputs' и поместить в нее датасет 'dataset_t5r10_ts0.1.bin'.
 ## Requirements
-Training:
 ```
 ipykernel
 ipympl
 jupyterlab-widgets
 numpy
 matplotlib
-dill
 torch
+torchvision
+tensorboard
 tqdm
 humanize
 scipy
-```
-
-Preprocessing:
-```
-ipykernel
-ipympl
-jupyterlab-widgets
 requests
 beautifulsoup4
-tqdm
-humanize
-aiohttp[speedups]
-tensorflow[and-cuda]
+cartopy
+kgcpy
+scikit-learn
 ```
 ## Preprocessing
 Данные берутся из датасета 'Integrated Global Radiosonde Archive' (IGRA).
