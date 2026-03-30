@@ -330,7 +330,8 @@ def generate_full_dataset():
 
 # Main =======================================================================================================
 def main():
-    pass
+    # load_minimal_data()
+    generate_full_dataset()
 
 if __name__ == "__main__":
     main()

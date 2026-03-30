@@ -1,4 +1,4 @@
 {
-    "grid_points": 50,
+    "grid_points": 200,
     "abs_humidity_source": "dewpoint_depression"
 }
