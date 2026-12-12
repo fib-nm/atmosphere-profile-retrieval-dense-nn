@@ -1,9 +1,9 @@
 #  -*- coding: utf-8 -*-
 from typing import Union
-from atmrad.cpu.core.types import Number, Tensor2D
-from atmrad.cpu.core.const import *
-import atmrad.cpu.core.math as math
-import atmrad.cpu.core.static.water.dielectric as dielectric
+from preprocessing.atmrad.cpu.core.types import Number, Tensor2D
+from preprocessing.atmrad.cpu.core.const import *
+import preprocessing.atmrad.cpu.core.math as math
+import preprocessing.atmrad.cpu.core.static.water.dielectric as dielectric
 
 
 """

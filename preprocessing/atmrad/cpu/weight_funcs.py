@@ -1,9 +1,9 @@
 #  -*- coding: utf-8 -*-
-import atmrad.cpu.core.integrate as integrate
-from atmrad.cpu.core.types import Tensor1D_or_3D
-import atmrad.cpu.core.static.weight_funcs as wf
-from atmrad.cpu.atmosphere import Atmosphere
-from atmrad.cpu.core.const import *
+import preprocessing.atmrad.cpu.core.integrate as integrate
+from preprocessing.atmrad.cpu.core.types import Tensor1D_or_3D
+import preprocessing.atmrad.cpu.core.static.weight_funcs as wf
+from preprocessing.atmrad.cpu.atmosphere import Atmosphere
+from preprocessing.atmrad.cpu.core.const import *
 
 
 def krho(sa: 'Atmosphere', frequency: float) -> float:

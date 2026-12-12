@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 from typing import Union
-from atmrad.cpu.core.types import Tensor2D
-import atmrad.cpu.core.math as math
-import atmrad.cpu.core.static.water.Fresnel as Fresnel
+from preprocessing.atmrad.cpu.core.types import Tensor2D
+import preprocessing.atmrad.cpu.core.math as math
+import preprocessing.atmrad.cpu.core.static.water.Fresnel as Fresnel
 import numpy as np
 
 

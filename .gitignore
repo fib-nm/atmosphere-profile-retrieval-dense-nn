@@ -217,11 +217,17 @@ __marimo__/
 
 
 # Data
+**/logs/
+**/metadata/
 **/inputs/
 **/checkpoints/
-**/runs/*
+**/runs/
 *.npy
+*.npz
 *.zip
+
+# Retained local ignore rules
+**/runs/*
 cz_dict.json
 mm_dict.json
 station_dict.json

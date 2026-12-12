@@ -1,9 +1,9 @@
 #  -*- coding: utf-8 -*-
 from typing import Union
-from atmrad.cpu.core.types import Tensor1D_or_3D
-from atmrad.cpu.core.const import *
-from atmrad.cpu.core.static.water import dielectric
-import atmrad.cpu.core.math as math
+from preprocessing.atmrad.cpu.core.types import Tensor1D_or_3D
+from preprocessing.atmrad.cpu.core.const import *
+from preprocessing.atmrad.cpu.core.static.water import dielectric
+import preprocessing.atmrad.cpu.core.math as math
 
 
 def kw(frequency: float, t: Union[float, Tensor1D_or_3D], mode='840-8') -> Union[float, Tensor1D_or_3D]:

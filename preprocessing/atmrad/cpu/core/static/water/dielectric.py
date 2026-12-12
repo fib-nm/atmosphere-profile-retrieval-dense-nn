@@ -1,8 +1,8 @@
 #  -*- coding: utf-8 -*-
 from typing import Union, Tuple
-from atmrad.cpu.core.types import TensorLike
-from atmrad.cpu.core.const import *
-import atmrad.cpu.core.math as math
+from preprocessing.atmrad.cpu.core.types import TensorLike
+from preprocessing.atmrad.cpu.core.const import *
+import preprocessing.atmrad.cpu.core.math as math
 
 """
 Диэлектрическая проницаемость воды с учетом солености

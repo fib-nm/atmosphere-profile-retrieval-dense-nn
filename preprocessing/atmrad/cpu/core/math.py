@@ -1,6 +1,6 @@
 #  -*- coding: utf-8 -*-
 from typing import Union, List, Tuple
-from atmrad.cpu.core.types import Number, TensorLike, cpu_float
+from preprocessing.atmrad.cpu.core.types import Number, TensorLike, cpu_float
 import numpy as np
 
 

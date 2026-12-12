@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from typing import Union, Callable
-from atmrad.cpu.core.domain import Domain3D, Column3D
-from atmrad.cpu.core.cloudforms import *
+from preprocessing.atmrad.cpu.core.domain import Domain3D, Column3D
+from preprocessing.atmrad.cpu.core.cloudforms import *
 import numpy as np
 from scipy.special import gamma
 import time

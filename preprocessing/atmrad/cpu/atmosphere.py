@@ -1,14 +1,14 @@
 #  -*- coding: utf-8 -*-
 from typing import Tuple, Union, List
 from functools import wraps
-from atmrad.cpu.core.types import Tensor1D_or_3D, Tensor1D_or_2D, Tensor2D, cpu_float
-from atmrad.cpu.core.const import *
-import atmrad.cpu.core.math as math
-from atmrad.cpu.core.common import at, cx
-from atmrad.cpu.core import attenuation
-from atmrad.cpu.core.static.water import vapor
-import atmrad.cpu.core.integrate as integrate
-from atmrad.cpu.core.multi import parallel
+from preprocessing.atmrad.cpu.core.types import Tensor1D_or_3D, Tensor1D_or_2D, Tensor2D, cpu_float
+from preprocessing.atmrad.cpu.core.const import *
+import preprocessing.atmrad.cpu.core.math as math
+from preprocessing.atmrad.cpu.core.common import at, cx
+from preprocessing.atmrad.cpu.core import attenuation
+from preprocessing.atmrad.cpu.core.static.water import vapor
+import preprocessing.atmrad.cpu.core.integrate as integrate
+from preprocessing.atmrad.cpu.core.multi import parallel
 import numpy as np
 
 

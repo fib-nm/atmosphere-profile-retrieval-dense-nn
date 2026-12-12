@@ -1,7 +1,7 @@
 #  -*- coding: utf-8 -*-
 from typing import Union, Tuple, List
-from atmrad.cpu.core.types import Number, Tensor2D, Tensor1D_or_3D, TensorLike
-import atmrad.cpu.core.math as math
+from preprocessing.atmrad.cpu.core.types import Number, Tensor2D, Tensor1D_or_3D, TensorLike
+import preprocessing.atmrad.cpu.core.math as math
 
 
 def diap(a: Union[Number, Tensor1D_or_3D], start: int, stop: int,

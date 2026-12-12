@@ -1,9 +1,9 @@
 #  -*- coding: utf-8 -*-
 from typing import Union
-from atmrad.cpu.core.types import TensorLike
-from atmrad.cpu.core.const import *
-import atmrad.cpu.core.static.p676 as p676
-import atmrad.cpu.core.static.weight_funcs as wf
+from preprocessing.atmrad.cpu.core.types import TensorLike
+from preprocessing.atmrad.cpu.core.const import *
+import preprocessing.atmrad.cpu.core.static.p676 as p676
+import preprocessing.atmrad.cpu.core.static.weight_funcs as wf
 
 
 """

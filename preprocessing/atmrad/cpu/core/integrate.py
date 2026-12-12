@@ -1,8 +1,8 @@
 #  -*- coding: utf-8 -*-
 from typing import Union, Callable, Tuple, List
-from atmrad.cpu.core.types import Number, Tensor1D, Tensor2D, Tensor1D_or_3D
-import atmrad.cpu.core.math as math
-from atmrad.cpu.core.common import diap, at
+from preprocessing.atmrad.cpu.core.types import Number, Tensor1D, Tensor2D, Tensor1D_or_3D
+import preprocessing.atmrad.cpu.core.math as math
+from preprocessing.atmrad.cpu.core.common import diap, at
 import numpy as np
 
 

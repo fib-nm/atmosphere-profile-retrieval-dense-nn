@@ -1,7 +1,7 @@
 #  -*- coding: utf-8 -*-
 from typing import Union
-from atmrad.cpu.core.types import TensorLike
-import atmrad.cpu.core.math as math
+from preprocessing.atmrad.cpu.core.types import TensorLike
+import preprocessing.atmrad.cpu.core.math as math
 
 
 """

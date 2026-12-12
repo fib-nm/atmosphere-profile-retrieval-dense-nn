@@ -1,9 +1,9 @@
 #  -*- coding: utf-8 -*-
 from typing import Union
-from atmrad.cpu.core.types import TensorLike, Tensor2D
-from atmrad.cpu.core.const import *
-import atmrad.cpu.core.math as math
-import atmrad.cpu.core.static.lines as lines
+from preprocessing.atmrad.cpu.core.types import TensorLike, Tensor2D
+from preprocessing.atmrad.cpu.core.const import *
+import preprocessing.atmrad.cpu.core.math as math
+import preprocessing.atmrad.cpu.core.static.lines as lines
 
 """
 Рекомендации Международного Союза Электросвязи Rec.ITU-R P.676-3 и P.676-12

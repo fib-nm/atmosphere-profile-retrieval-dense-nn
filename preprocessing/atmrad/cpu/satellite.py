@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 from typing import Union, List
-from atmrad.cpu.core.types import Tensor2D
-import atmrad.cpu.core.math as math
-from atmrad.cpu.atmosphere import Atmosphere
-from atmrad.cpu.surface import Surface
-from atmrad.cpu.core.multi import parallel
+from preprocessing.atmrad.cpu.core.types import Tensor2D
+import preprocessing.atmrad.cpu.core.math as math
+from preprocessing.atmrad.cpu.atmosphere import Atmosphere
+from preprocessing.atmrad.cpu.surface import Surface
+from preprocessing.atmrad.cpu.core.multi import parallel
 import numpy as np
 
 """
