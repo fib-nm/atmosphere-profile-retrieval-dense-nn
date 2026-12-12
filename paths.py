@@ -26,7 +26,7 @@ AH_SRC_CONF_PATH = CONTROL_DIR / "ah_source_file.json"
 LOG_DIR = PREPROCESSING_DIR / "logs"
 
 
-DATA_DIR = PROJECT_DIR / "data"
+DATA_DIR = Path("/home/fib_nm/External/APRDN-data")
 RAW_DATA_INFO_PATH = DATA_DIR / "raw_data_info.npz"
 H_GRID_PATH = DATA_DIR / "h_grid.npy"
 WITH_AH_PATH = DATA_DIR / "with_AH.npz"
